@@ -1295,46 +1295,73 @@ function normalizeStudent(raw,loginMobile){
 
 function detectStream(data){
 
-  const counselling = String(data.counsellingType || "").toUpperCase();
-  const course = String(data.course || "").toUpperCase();
+  const counselling = String(data.counsellingType || "")
+    .toUpperCase().trim();
 
-  const combined = counselling + " " + course;
+  const course = String(data.course || "")
+    .toUpperCase().trim();
 
-  // Super Speciality
-  if(
-    /\bSS\b/.test(counselling) ||
-    combined.includes("NEET SS") ||
-    combined.includes("INI SS") ||
-    combined.includes("INI-SS") ||
-    combined.includes("SUPER SPECIAL")
-  ){
+  const normalize = value =>
+    value.replace(/[^A-Z0-9]/g,"");
+
+  const c = normalize(counselling);
+  const f = normalize(course);
+
+  const values = [c,f];
+
+  // Super Speciality: check first
+  const ssKeywords = [
+    "NEETSS",
+    "INISS",
+    "INICET",
+    "SUPER SPECIALITY",
+    "SUPERSPECIALITY"
+  ];
+
+  if(values.some(v =>
+    ssKeywords.some(keyword => v.includes(normalize(keyword)))
+  )){
     return "SS";
   }
 
-  // UG
-  if(
-    /\bUG\b/.test(counselling) ||
-    combined.includes("MBBS") ||
-    combined.includes("BDS") ||
-    combined.includes("AYUSH") ||
-    combined.includes("BAMS") ||
-    combined.includes("BHMS") ||
-    combined.includes("BUMS")
-  ){
+  if(c === "SS" || f === "SS"){
+    return "SS";
+  }
+
+  // Undergraduate
+  const ugKeywords = [
+    "MBBS",
+    "BDS",
+    "AYUSH",
+    "BAMS",
+    "BHMS",
+    "BUMS"
+  ];
+
+  if(values.some(v =>
+    ugKeywords.some(keyword => v.includes(keyword))
+  )){
     return "UG";
   }
 
-  // PG
-  if(
-    /\bPG\b/.test(counselling) ||
-    combined.includes("MD-MS") ||
-    combined.includes("MD MS") ||
-    combined.includes("MD/MS") ||
-    combined.includes("MDS") ||
-    combined.includes("NEET PG") ||
-    combined.includes("INI-CET") ||
-    combined.includes("INICET")
-  ){
+  if(c === "UG" || f === "UG"){
+    return "UG";
+  }
+
+  // Postgraduate
+  const pgKeywords = [
+    "MDMS",
+    "MD",
+    "MS",
+    "MDS",
+    "NEETPG",
+    "DNB",
+    "PG"
+  ];
+
+  if(values.some(v =>
+    pgKeywords.some(keyword => v === normalize(keyword))
+  )){
     return "PG";
   }
 
@@ -1488,21 +1515,17 @@ async function login(){
 
       student = normalizeStudent(result.student,mobile);
 
-      studentStream = detectStream(student);
+studentStream = detectStream(student);
 
-      if(!studentStream){
+// Login should never be blocked only because stream is unidentified.
+localStorage.setItem("rn_logged_in","1");
+localStorage.setItem("rn_student_mobile",student.mobile || mobile);
 
-        showLoginError(
-          "Your counselling type could not be identified from your registration. Please contact RN Counselling support."
-        );
+openDashboard();
 
-        return;
-      }
-
-      localStorage.setItem("rn_logged_in","1");
-      localStorage.setItem("rn_student_mobile",student.mobile);
-
-      openDashboard();
+if(!studentStream){
+  console.warn("RN: Counselling stream not identified.", student);
+}
 
     }else{
 
