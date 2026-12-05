@@ -1513,19 +1513,25 @@ async function login(){
 
     if(result && result.success === true){
 
-      student = normalizeStudent(result.student,mobile);
+  student = normalizeStudent(result.student,mobile);
 
-studentStream = detectStream(student);
+  // Get counselling stream directly from the Master Apps Script.
+  studentStream = String(
+    result.counsellingType || ""
+  ).toUpperCase().trim();
 
-// Login should never be blocked only because stream is unidentified.
-localStorage.setItem("rn_logged_in","1");
-localStorage.setItem("rn_student_mobile",student.mobile || mobile);
+  // Store the correct counselling stream in student data.
+  student.counsellingType = studentStream;
 
-openDashboard();
+  // Login
+  localStorage.setItem("rn_logged_in","1");
+  localStorage.setItem("rn_student_mobile",student.mobile || mobile);
 
-if(!studentStream){
-  console.warn("RN: Counselling stream not identified.", student);
-}
+  openDashboard();
+
+  if(!studentStream){
+    console.warn("RN: Counselling stream not identified.", result);
+  }
 
     }else{
 
