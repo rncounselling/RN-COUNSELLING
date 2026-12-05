@@ -7,1035 +7,881 @@
 
 <style>
 :root{
-  --navy:#10264b;
-  --blue:#0a58ca;
-  --blue-dark:#084298;
-  --orange:#ff7a00;
-  --bg:#f4f7fc;
-  --white:#ffffff;
-  --text:#1d2939;
-  --muted:#667085;
-  --border:#e5eaf2;
-  --green:#159957;
-  --red:#dc3545;
-  --shadow:0 8px 25px rgba(16,38,75,.07);
+  --navy:#06245f;
+  --navy2:#0b347d;
+  --blue:#1456c4;
+  --blue2:#2563d8;
+  --light-blue:#eef5ff;
+  --text:#17233c;
+  --muted:#6d788c;
+  --border:#e3e9f2;
+  --bg:#f4f7fb;
+  --white:#fff;
+  --green:#18a957;
+  --green-bg:#eaf9f0;
+  --orange:#f39a18;
+  --orange-bg:#fff6e6;
+  --red:#e34b4b;
+  --shadow:0 7px 25px rgba(23,48,93,.08);
   --radius:16px;
 }
 
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 
 body{
-  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-  background:var(--bg);
+  margin:0;
+  font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;
   color:var(--text);
-  min-height:100vh;
+  background:var(--bg);
 }
 
-button,input{
-  font:inherit;
-}
-
-button{
-  cursor:pointer;
-}
-
-.hidden{
-  display:none!important;
-}
+button,input{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
 
 /* LOGIN */
 
-.login-screen{
+#loginScreen{
   min-height:100vh;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:20px;
-  background:linear-gradient(135deg,#10264b,#0a58ca);
+  padding:24px;
+  background:linear-gradient(135deg,#06245f,#1456c4);
 }
 
-.login-card{
-  background:white;
-  width:100%;
-  max-width:420px;
-  padding:35px 30px;
-  border-radius:22px;
-  box-shadow:0 20px 60px rgba(0,0,0,.18);
+.login-wrap{width:min(440px,100%)}
+
+.login-brand{
+  text-align:center;
+  color:white;
+  margin-bottom:24px;
 }
 
 .login-logo{
-  display:block;
-  width:175px;
-  max-width:75%;
-  height:auto;
+  width:85px;
+  height:85px;
   object-fit:contain;
-  margin:0 auto 22px;
+  background:white;
+  border-radius:18px;
+  padding:8px;
+  margin:0 auto 12px;
+  box-shadow:0 10px 30px rgba(0,0,0,.18);
 }
 
-.login-title{
-  text-align:center;
-  color:var(--navy);
-  font-size:25px;
-  font-weight:800;
+.login-brand h1{margin:0;font-size:28px}
+.login-brand p{margin:6px 0 0;opacity:.82}
+
+.login-card{
+  background:white;
+  border-radius:22px;
+  padding:30px;
+  box-shadow:0 20px 60px rgba(0,0,0,.18);
 }
 
-.login-subtitle{
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-  margin-top:7px;
-  margin-bottom:28px;
-}
+.login-card h2{margin:0 0 8px;font-size:23px}
+.login-card .sub{color:var(--muted);margin:0 0 22px}
 
-.form-group{
-  margin-bottom:17px;
-}
-
-.form-group label{
+.field{margin-bottom:17px}
+.field label{
   display:block;
-  font-size:13px;
+  font-size:14px;
   font-weight:700;
   margin-bottom:8px;
-  color:#344054;
 }
 
-.form-group input{
+.input{
   width:100%;
-  padding:14px;
-  border:1px solid var(--border);
+  height:48px;
+  border:1px solid #d7deea;
   border-radius:10px;
+  padding:0 14px;
   outline:none;
-  background:#fff;
-}
-
-.form-group input:focus{
-  border-color:var(--blue);
-  box-shadow:0 0 0 3px rgba(10,88,202,.1);
-}
-
-.primary-btn{
-  width:100%;
-  border:0;
-  border-radius:10px;
-  background:var(--blue);
-  color:white;
-  padding:14px;
-  font-weight:800;
+  background:#fbfcfe;
   transition:.2s;
 }
 
-.primary-btn:hover{
-  background:var(--blue-dark);
+.input:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(20,86,196,.10);
 }
 
-.primary-btn:disabled{
-  opacity:.6;
-  cursor:not-allowed;
+.primary-btn{
+  border:0;
+  background:var(--blue);
+  color:#fff;
+  border-radius:10px;
+  padding:13px 18px;
+  font-weight:800;
+  width:100%;
+  transition:.2s;
 }
 
-.login-error{
-  color:var(--red);
-  font-size:13px;
-  margin-top:14px;
-  text-align:center;
-}
+.primary-btn:hover{background:#0c48b0;transform:translateY(-1px)}
+.primary-btn:disabled{opacity:.6;cursor:wait;transform:none}
 
-.login-footer{
-  text-align:center;
+.login-note{
   font-size:12px;
   color:var(--muted);
-  margin-top:25px;
+  text-align:center;
+  margin-top:17px;
+  line-height:1.5;
 }
 
-/* APPLICATION */
-
-.app{
-  min-height:100vh;
+.error{
+  background:#fff0f0;
+  color:#c73a3a;
+  border:1px solid #ffd2d2;
+  padding:10px 12px;
+  border-radius:9px;
+  font-size:13px;
+  margin-bottom:15px;
+  display:none;
 }
+
+/* APP SHELL */
+
+#app{display:none;min-height:100vh}
 
 .topbar{
-  height:72px;
-  background:white;
-  border-bottom:1px solid var(--border);
+  height:66px;
+  background:var(--navy);
+  color:white;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:0 28px;
+  padding:0 24px;
   position:sticky;
   top:0;
-  z-index:100;
+  z-index:50;
 }
 
-.topbar-logo{
-  width:145px;
-  max-height:52px;
-  object-fit:contain;
-}
-
-.topbar-right{
+.brand{
   display:flex;
   align-items:center;
-  gap:14px;
+  gap:10px;
+  min-width:220px;
 }
 
-.user-mini{
-  font-size:13px;
-  font-weight:700;
-  color:var(--navy);
-}
-
-.logout-btn{
-  border:1px solid var(--border);
+.brand-logo{
+  width:43px;
+  height:43px;
+  object-fit:contain;
   background:white;
-  color:var(--navy);
-  padding:9px 15px;
-  border-radius:9px;
-  font-size:12px;
-  font-weight:700;
+  border-radius:10px;
+  padding:4px;
 }
 
-.layout{
+.brand-title{font-weight:900;font-size:18px;line-height:1.1}
+.brand-sub{font-size:10px;opacity:.75;margin-top:3px}
+
+.top-contact{
+  font-size:12px;
+  text-align:center;
+  line-height:1.5;
+}
+
+.top-user{display:flex;align-items:center;gap:10px}
+
+.avatar{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:#fff;
+  color:var(--blue);
   display:flex;
-  max-width:1600px;
-  margin:auto;
-  min-height:calc(100vh - 72px);
+  align-items:center;
+  justify-content:center;
+  font-weight:900;
+}
+
+.hamburger{
+  display:none;
+  border:0;
+  background:transparent;
+  color:white;
+  font-size:24px;
 }
 
 /* SIDEBAR */
 
+.layout{display:flex;min-height:calc(100vh - 66px)}
+
 .sidebar{
-  width:245px;
+  width:255px;
+  background:#06245f;
+  color:white;
   flex-shrink:0;
-  background:white;
-  border-right:1px solid var(--border);
-  padding:25px 15px;
+  padding:18px 10px;
+  display:flex;
+  flex-direction:column;
+  position:sticky;
+  top:66px;
+  height:calc(100vh - 66px);
 }
 
-.sidebar-label{
-  color:#98a2b3;
+.side-label{
   font-size:10px;
-  font-weight:800;
-  letter-spacing:1.2px;
-  padding:0 13px;
-  margin-bottom:12px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  opacity:.5;
+  padding:8px 14px;
 }
 
-.nav-btn{
+.nav-item{
+  border:0;
+  background:transparent;
+  color:#dce7ff;
+  width:100%;
   display:flex;
   align-items:center;
   gap:12px;
-  width:100%;
-  padding:13px;
-  border:0;
-  border-radius:10px;
-  background:transparent;
-  color:#475467;
-  font-size:13px;
-  font-weight:700;
+  padding:12px 14px;
+  border-radius:8px;
   text-align:left;
-  margin-bottom:5px;
+  margin:2px 0;
+  font-size:14px;
 }
 
-.nav-btn:hover{
-  background:#f1f6ff;
-  color:var(--blue);
+.nav-item:hover,.nav-item.active{background:#114a9f;color:white}
+.nav-icon{width:20px;text-align:center;font-size:17px}
+
+.support-box{
+  margin-top:auto;
+  background:#0b347d;
+  border-radius:12px;
+  padding:16px;
+  font-size:12px;
+  color:#dce7ff;
 }
 
-.nav-btn.active{
-  background:#eaf2ff;
-  color:var(--blue);
-}
-
-.nav-icon{
-  font-size:17px;
-  width:22px;
-  text-align:center;
-}
-
-/* MAIN */
-
-.main-content{
-  flex:1;
-  min-width:0;
-  padding:30px;
-}
-
-.page{
-  display:none;
-  animation:fadeIn .2s ease;
-}
-
-.page.active{
+.support-box strong{
   display:block;
+  color:white;
+  font-size:14px;
+  margin-bottom:4px;
 }
 
-@keyframes fadeIn{
-  from{opacity:0;transform:translateY(5px)}
-  to{opacity:1;transform:translateY(0)}
+.wa-btn{
+  width:100%;
+  border:1px solid rgba(255,255,255,.7);
+  color:white;
+  background:transparent;
+  border-radius:8px;
+  padding:9px;
+  margin-top:10px;
+  font-weight:700;
 }
 
-.page-heading{
-  font-size:25px;
-  font-weight:850;
-  color:var(--navy);
-  margin-bottom:7px;
+/* CONTENT */
+
+.content{flex:1;padding:26px;min-width:0}
+
+.page-head{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  align-items:flex-start;
+  margin-bottom:20px;
 }
 
-.page-subheading{
-  color:var(--muted);
-  font-size:13px;
-  margin-bottom:25px;
+.page-head h1{margin:0;font-size:28px}
+.page-head p{margin:5px 0 0;color:var(--muted)}
+
+.stream-tag{
+  background:#eaf1ff;
+  color:var(--blue);
+  padding:8px 12px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:800;
+  white-space:nowrap;
 }
 
 /* CARDS */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-bottom:18px;
+}
 
 .card{
   background:white;
   border:1px solid var(--border);
   border-radius:var(--radius);
-  padding:22px;
   box-shadow:var(--shadow);
 }
 
-.card-title{
-  font-size:15px;
-  font-weight:800;
-  color:var(--navy);
-  margin-bottom:17px;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:18px;
-}
-
-.dashboard-welcome{
-  background:linear-gradient(120deg,#10264b,#0a58ca);
-  color:white;
-  padding:27px;
-  border-radius:18px;
-  margin-bottom:22px;
-  position:relative;
-  overflow:hidden;
-}
-
-.dashboard-welcome:after{
-  content:"";
-  width:180px;
-  height:180px;
-  position:absolute;
-  right:-45px;
-  top:-65px;
-  border:25px solid rgba(255,255,255,.08);
-  border-radius:50%;
-}
-
-.welcome-label{
-  color:#c9ddff;
-  font-size:12px;
-  margin-bottom:8px;
-}
-
-.welcome-name{
-  font-size:27px;
-  font-weight:850;
-  margin-bottom:8px;
-}
-
-.welcome-description{
-  color:#e0eaff;
-  font-size:13px;
-}
-
-.stat-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:15px;
-  margin-bottom:22px;
-}
-
-.stat-card{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:14px;
+.stat{
   padding:18px;
-}
-
-.stat-label{
-  color:var(--muted);
-  font-size:11px;
-  margin-bottom:8px;
-}
-
-.stat-value{
-  font-size:19px;
-  font-weight:850;
-  color:var(--navy);
-  word-break:break-word;
-}
-
-/* PROFILE */
-
-.profile-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px;
-}
-
-.profile-item{
-  padding:13px;
-  background:#f8faff;
-  border-radius:10px;
-  min-width:0;
-}
-
-.profile-label{
-  font-size:11px;
-  color:var(--muted);
-  margin-bottom:6px;
-}
-
-.profile-value{
-  font-size:13px;
-  color:var(--navy);
-  font-weight:750;
-  overflow-wrap:anywhere;
-}
-
-/* COUNSELLING */
-
-.service-card{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:20px;
-  margin-bottom:15px;
-}
-
-.service-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:15px;
-  margin-bottom:14px;
-}
-
-.service-name{
-  font-size:17px;
-  color:var(--navy);
-  font-weight:850;
-}
-
-.service-subtitle{
-  color:var(--muted);
-  font-size:12px;
-  margin-top:5px;
-}
-
-.status-badge{
-  display:inline-block;
-  padding:6px 10px;
-  border-radius:30px;
-  background:#eef4ff;
-  color:var(--blue);
-  font-size:10px;
-  font-weight:800;
-  white-space:nowrap;
-}
-
-.status-badge.green{
-  background:#e8f8ef;
-  color:var(--green);
-}
-
-/* PROGRESS */
-
-.progress-list{
-  display:flex;
-  flex-direction:column;
-  gap:0;
-}
-
-.progress-step{
   display:flex;
   gap:13px;
-  position:relative;
-  padding-bottom:23px;
+  align-items:flex-start;
 }
 
-.progress-step:last-child{
-  padding-bottom:0;
-}
-
-.progress-marker{
-  width:27px;
-  height:27px;
-  border-radius:50%;
-  flex-shrink:0;
+.stat-icon{
+  width:42px;
+  height:42px;
+  border-radius:12px;
   display:flex;
   align-items:center;
   justify-content:center;
-  background:#eef1f6;
-  color:#98a2b3;
-  font-size:12px;
-  font-weight:800;
-  z-index:2;
+  background:#edf4ff;
+  color:var(--blue);
+  font-size:19px;
+  flex-shrink:0;
 }
 
-.progress-step:not(:last-child):before{
+.stat h4{
+  font-size:12px;
+  color:var(--muted);
+  margin:0 0 5px;
+  font-weight:600;
+}
+
+.stat .big{font-size:20px;font-weight:900;overflow-wrap:anywhere}
+.stat small{color:var(--muted);display:block;margin-top:4px;font-size:11px}
+
+.green{color:var(--green)!important}
+.orange{color:var(--orange)!important}
+
+.progress-card{padding:20px;margin-bottom:18px}
+
+.section-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:17px;
+}
+
+.section-title h3{margin:0;font-size:17px}
+
+.outline-btn{
+  border:1px solid #bdd0ef;
+  background:white;
+  color:var(--blue);
+  padding:8px 12px;
+  border-radius:8px;
+  font-weight:700;
+  font-size:12px;
+}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:0;
+  position:relative;
+}
+
+.steps:before{
   content:"";
   position:absolute;
-  left:13px;
-  top:27px;
-  height:calc(100% - 27px);
-  width:2px;
-  background:#e6eaf0;
+  left:7%;
+  right:7%;
+  top:15px;
+  height:3px;
+  background:#dce3ee;
 }
 
-.progress-step.completed .progress-marker{
-  background:#dff7e9;
-  color:var(--green);
-}
+.step{position:relative;text-align:center;z-index:1}
 
-.progress-step.inprogress .progress-marker{
-  background:#e6efff;
-  color:var(--blue);
-}
-
-.progress-title{
-  font-size:13px;
+.circle{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#edf0f5;
+  color:#6e7888;
   font-weight:800;
-  color:var(--navy);
-  padding-top:4px;
+  font-size:13px;
+  border:3px solid white;
+  box-shadow:0 0 0 1px #dbe2ed;
 }
 
-.progress-status{
-  color:var(--muted);
-  font-size:11px;
-  margin-top:4px;
+.step.done .circle{background:var(--green);color:white;box-shadow:none}
+
+.step b{display:block;font-size:11px;margin-top:7px}
+.step span{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{padding:20px;margin-bottom:18px}
+
+.info-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
 }
+
+.info-row:last-child{border-bottom:0}
+.info-row span{color:var(--muted)}
+.info-row strong{text-align:right;overflow-wrap:anywhere}
+
+/* PROFILE */
+
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+
+.profile-row{padding:12px 0;border-bottom:1px solid var(--border)}
+.profile-row:last-child{border-bottom:0}
+
+.profile-row label{
+  display:block;
+  font-size:10px;
+  color:var(--muted);
+  margin-bottom:4px;
+}
+
+.profile-row strong{font-size:13px;overflow-wrap:anywhere}
 
 /* DOCUMENTS */
 
 .document-list{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  background:white;
 }
 
 .document-row{
-  display:flex;
-  justify-content:space-between;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
   align-items:center;
-  gap:12px;
-  padding:14px;
-  background:#f8faff;
-  border-radius:10px;
+  gap:15px;
+  padding:14px 16px;
+  border-bottom:1px solid var(--border);
 }
 
-.document-name{
-  font-size:13px;
-  font-weight:700;
-  color:var(--navy);
+.document-row:last-child{border-bottom:none}
+
+.document-number{
+  display:inline-flex;
+  width:28px;
+  height:28px;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  background:#eef5ff;
+  color:var(--blue);
+  font-size:11px;
+  font-weight:900;
+  margin-right:8px;
 }
+
+.document-name{font-size:13px;font-weight:800;line-height:1.5}
+.document-required{display:block;margin:5px 0 0 36px;font-size:10px;color:var(--muted)}
 
 .document-status{
   font-size:10px;
   font-weight:800;
-  padding:6px 9px;
-  border-radius:30px;
-  background:#eef1f6;
-  color:#667085;
+  white-space:nowrap;
+  color:#9a6b08;
+  background:var(--orange-bg);
+  padding:7px 10px;
+  border-radius:7px;
+}
+
+.success-box{
+  background:var(--green-bg);
+  border:1px solid #c9efd9;
+  color:#14773d;
+  border-radius:12px;
+  padding:14px;
+  font-size:12px;
+  margin-bottom:15px;
+  line-height:1.6;
+}
+
+.notice-box{
+  background:var(--light-blue);
+  border:1px solid #d5e5ff;
+  color:var(--navy2);
+  border-radius:12px;
+  padding:14px;
+  font-size:12px;
+  line-height:1.6;
+}
+
+/* PREDICTOR */
+
+.predictor-card{
+  padding:22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  border-left:4px solid var(--orange);
+}
+
+.predictor-card h3{margin:0 0 7px;font-size:18px}
+.predictor-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+
+.predictor-btn{
+  border:0;
+  background:var(--blue);
+  color:white;
+  border-radius:9px;
+  padding:12px 18px;
+  font-weight:800;
   white-space:nowrap;
 }
 
-.document-status.done{
-  background:#e8f8ef;
-  color:var(--green);
-}
+.predictor-btn:disabled{background:#aeb8c8;cursor:not-allowed}
 
-.document-status.pending{
-  background:#fff3e5;
-  color:#b45b00;
-}
-
-/* COLLEGE CHOICES */
-
-.predictor-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:17px;
-}
-
-.predictor-card{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:22px;
-  box-shadow:var(--shadow);
-  display:flex;
-  flex-direction:column;
-  min-height:215px;
-}
-
-.predictor-tag{
-  display:inline-block;
-  width:max-content;
-  padding:5px 9px;
-  border-radius:30px;
-  font-size:10px;
-  font-weight:800;
-  background:#eaf2ff;
-  color:var(--blue);
-  margin-bottom:15px;
-}
-
-.predictor-tag.soon{
-  background:#fff3e5;
-  color:#b45b00;
-}
-
-.predictor-title{
-  color:var(--navy);
-  font-size:18px;
-  font-weight:850;
-  margin-bottom:8px;
-}
-
-.predictor-description{
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.6;
-  flex:1;
-  margin-bottom:17px;
-}
-
-.predictor-btn{
-  display:block;
-  text-align:center;
-  padding:11px;
-  border-radius:9px;
-  background:var(--blue);
-  color:white;
-  font-size:12px;
-  font-weight:800;
-  text-decoration:none;
-  border:0;
-}
-
-.predictor-btn.disabled{
-  background:#edf0f4;
-  color:#98a2b3;
-  cursor:not-allowed;
-}
-
-/* EMPTY STATE */
-
-.empty-state{
-  padding:30px 20px;
-  text-align:center;
-  border:1px dashed #cbd5e1;
-  border-radius:12px;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
-}
-
-.empty-icon{
-  font-size:28px;
-  margin-bottom:10px;
-}
-
-/* CONTACT */
-
-.contact-card{
-  background:linear-gradient(120deg,#10264b,#0a58ca);
-  color:white;
-  border-radius:16px;
-  padding:25px;
-}
-
-.contact-card h3{
-  font-size:19px;
-  margin-bottom:8px;
-}
-
-.contact-card p{
-  color:#d9e7ff;
-  font-size:13px;
-  line-height:1.6;
-  margin-bottom:18px;
-}
-
-.whatsapp-btn{
-  display:inline-block;
-  background:#20b968;
-  color:white;
-  text-decoration:none;
-  padding:12px 18px;
-  border-radius:9px;
-  font-size:13px;
-  font-weight:800;
-}
-
-/* NOTIFICATION */
+/* TOAST */
 
 .toast{
   position:fixed;
-  bottom:25px;
-  right:25px;
-  background:#10264b;
+  right:20px;
+  bottom:20px;
+  background:#17233c;
   color:white;
-  padding:13px 18px;
+  padding:12px 16px;
   border-radius:10px;
-  font-size:13px;
-  z-index:500;
-  box-shadow:var(--shadow);
+  font-size:12px;
   display:none;
-}
-
-/* FOOTER */
-
-.footer{
-  text-align:center;
-  color:#98a2b3;
-  font-size:11px;
-  padding:25px 10px;
+  z-index:200;
+  box-shadow:0 10px 30px rgba(0,0,0,.2);
 }
 
 /* MOBILE */
 
-.mobile-bottom{
-  display:none;
+.mobile-nav{display:none}
+
+@media(max-width:1100px){
+  .stats{grid-template-columns:repeat(2,1fr)}
 }
 
-@media(max-width:900px){
+@media(max-width:800px){
+  .topbar{height:60px;padding:0 14px}
+  .top-contact{display:none}
+  .hamburger{display:block;order:-1}
+  .brand{min-width:0}
+  .brand-title{font-size:15px}
+  .brand-sub{font-size:9px}
+  .top-user .user-name{display:none}
+  .layout{min-height:calc(100vh - 60px)}
   .sidebar{
-    width:205px;
+    position:fixed;
+    left:-270px;
+    top:60px;
+    height:calc(100vh - 60px);
+    z-index:80;
+    transition:.25s;
   }
-
-  .main-content{
-    padding:22px;
-  }
-
-  .predictor-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-}
-
-@media(max-width:650px){
-  .topbar{
-    height:62px;
-    padding:0 15px;
-  }
-
-  .topbar-logo{
-    width:115px;
-  }
-
-  .user-mini{
-    display:none;
-  }
-
-  .layout{
-    display:block;
-    min-height:calc(100vh - 62px);
-  }
-
-  .sidebar{
-    display:none;
-  }
-
-  .main-content{
-    padding:17px 14px 95px;
-  }
-
-  .page-heading{
-    font-size:22px;
-  }
-
-  .dashboard-welcome{
-    padding:23px 19px;
-  }
-
-  .welcome-name{
-    font-size:23px;
-  }
-
-  .stat-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
-  }
-
-  .stat-card{
-    padding:14px;
-  }
-
-  .stat-value{
-    font-size:16px;
-  }
-
-  .grid{
-    grid-template-columns:1fr;
-  }
-
-  .profile-grid{
-    grid-template-columns:1fr 1fr;
-    gap:9px;
-  }
-
-  .profile-item{
-    padding:11px;
-  }
-
-  .predictor-grid{
-    grid-template-columns:1fr;
-  }
-
-  .card{
-    padding:17px;
-  }
-
-  .mobile-bottom{
+  .sidebar.open{left:0}
+  .content{padding:18px 14px 82px}
+  .page-head h1{font-size:23px}
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat{padding:13px}
+  .stat .big{font-size:17px}
+  .steps{grid-template-columns:repeat(4,1fr);row-gap:22px}
+  .steps:before{display:none}
+  .grid-2,.profile-grid{grid-template-columns:1fr}
+  .mobile-nav{
     display:flex;
     position:fixed;
     bottom:0;
     left:0;
-    width:100%;
+    right:0;
+    height:62px;
     background:white;
     border-top:1px solid var(--border);
+    z-index:70;
     justify-content:space-around;
-    padding:9px 4px calc(9px + env(safe-area-inset-bottom));
-    z-index:200;
-    box-shadow:0 -5px 20px rgba(16,38,75,.06);
   }
-
-  .mobile-nav-btn{
+  .mobile-nav button{
     border:0;
-    background:transparent;
-    color:#667085;
+    background:white;
+    color:#68758a;
+    font-size:10px;
     display:flex;
     flex-direction:column;
     align-items:center;
-    gap:4px;
-    font-size:10px;
-    font-weight:700;
-    min-width:55px;
+    justify-content:center;
+    gap:3px;
+    flex:1;
   }
+  .mobile-nav button.active{color:var(--blue);font-weight:800}
+}
 
-  .mobile-nav-btn span:first-child{
-    font-size:19px;
-  }
+@media(max-width:550px){
+  .document-row{grid-template-columns:1fr;gap:8px}
+  .document-status{width:max-content;margin-left:36px}
+  .predictor-card{display:block}
+  .predictor-btn{margin-top:15px;width:100%}
+}
 
-  .mobile-nav-btn.active{
-    color:var(--blue);
-  }
-
-  .toast{
-    bottom:85px;
-    left:15px;
-    right:15px;
-    text-align:center;
-  }
-
-  .footer{
-    padding-bottom:15px;
-  }
+@media(max-width:480px){
+  .login-card{padding:22px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat-icon{width:34px;height:34px}
+  .stat{gap:8px}
+  .stat h4{font-size:10px}
+  .page-head{display:block}
+  .stream-tag{display:inline-block;margin-top:10px}
+  .panel,.progress-card{padding:15px}
+  .steps{grid-template-columns:repeat(3,1fr)}
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN SCREEN -->
+<!-- LOGIN -->
 
-<section id="loginScreen" class="login-screen">
+<section id="loginScreen">
+  <div class="login-wrap">
 
-  <div class="login-card">
+    <div class="login-brand">
+      <img src="logo.png" class="login-logo" alt="RN Counselling Logo"
+           onerror="this.style.display='none'">
+      <h1>RN Counselling</h1>
+      <p>Expert Medical Admission Guidance</p>
+    </div>
 
-    <img src="logo.png" class="login-logo" alt="RN Counselling Logo">
+    <div class="login-card">
+      <h2>Student Login</h2>
+      <p class="sub">Access your counselling dashboard</p>
 
-    <h1 class="login-title">Student Login</h1>
+      <div id="loginError" class="error"></div>
 
-    <p class="login-subtitle">
-      Welcome to RN Counselling Student Portal
-    </p>
-
-    <form id="loginForm">
-
-      <div class="form-group">
-        <label>Registered Mobile Number</label>
-        <input
-          type="tel"
-          id="mobile"
-          placeholder="Enter registered mobile number"
-          maxlength="10"
-          inputmode="numeric"
-          required
-        >
+      <div class="field">
+        <label>Mobile Number</label>
+        <input id="loginId" class="input" type="tel"
+               inputmode="numeric" maxlength="15"
+               placeholder="Enter registered mobile number"
+               autocomplete="username">
       </div>
 
-      <div class="form-group">
+      <div class="field">
         <label>Password</label>
-        <input
-          type="password"
-          id="password"
-          placeholder="Enter your password"
-          required
-        >
+        <input id="loginPassword" class="input" type="password"
+               placeholder="Enter password"
+               autocomplete="current-password">
       </div>
 
-      <button type="submit" id="loginBtn" class="primary-btn">
+      <button id="loginButton" class="primary-btn" onclick="login()">
         Login to Dashboard
       </button>
 
-      <div id="loginError" class="login-error"></div>
-
-    </form>
-
-    <div class="login-footer">
-      Powered by RN Counselling<br>
-      Data. Strategy. Technology.
+      <div class="login-note">
+        Student access is available to registered RN Counselling students.<br>
+        Forgot your password? Contact RN Counselling support.
+      </div>
     </div>
-
   </div>
-
 </section>
 
 
-<!-- MAIN APPLICATION -->
+<!-- APPLICATION -->
 
-<div id="app" class="app hidden">
+<div id="app">
 
   <header class="topbar">
+    <div class="brand">
+      <button class="hamburger" onclick="toggleSidebar()">☰</button>
 
-    <img src="logo.png" class="topbar-logo" alt="RN Counselling">
+      <img src="logo.png" class="brand-logo" alt="RN"
+           onerror="this.style.display='none'">
 
-    <div class="topbar-right">
-      <span class="user-mini" id="topUserName">Student</span>
-      <button class="logout-btn" onclick="logout()">Logout</button>
+      <div>
+        <div class="brand-title">RN Counselling</div>
+        <div class="brand-sub">Expert Medical Admission Guidance</div>
+      </div>
     </div>
 
+    <div class="top-contact">
+      Helpline: +91 9763077764
+    </div>
+
+    <div class="top-user">
+      <div class="avatar" id="avatar">RN</div>
+      <span class="user-name" id="topName">Student</span>
+      <button onclick="logout()"
+              style="border:0;background:transparent;color:white;font-size:12px">
+        Logout
+      </button>
+    </div>
   </header>
 
 
   <div class="layout">
 
-    <!-- DESKTOP SIDEBAR -->
+    <!-- SIDEBAR -->
 
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
 
-      <div class="sidebar-label">STUDENT PORTAL</div>
+      <div class="side-label">Main</div>
 
-      <button class="nav-btn active" data-page="dashboard">
+      <button class="nav-item active" data-page="dashboard"
+              onclick="showPage('dashboard')">
         <span class="nav-icon">⌂</span> Dashboard
       </button>
 
-      <button class="nav-btn" data-page="profile">
+      <button class="nav-item" data-page="profile"
+              onclick="showPage('profile')">
         <span class="nav-icon">♙</span> My Profile
       </button>
 
-      <button class="nav-btn" data-page="counselling">
-        <span class="nav-icon">▣</span> My Counselling
+      <button class="nav-item" data-page="counselling"
+              onclick="showPage('counselling')">
+        <span class="nav-icon">🎓</span> My Counselling
       </button>
 
-      <button class="nav-btn" data-page="choices">
-        <span class="nav-icon">⌖</span> College Choices
+      <button class="nav-item" data-page="choices"
+              onclick="showPage('choices')">
+        <span class="nav-icon">▣</span> College Choices
       </button>
 
-      <button class="nav-btn" data-page="documents">
+      <button class="nav-item" data-page="documents"
+              onclick="showPage('documents')">
         <span class="nav-icon">▤</span> Documents
       </button>
 
-      <button class="nav-btn" data-page="payments">
-        <span class="nav-icon">₹</span> Payments
+      <div class="side-label" style="margin-top:12px">Help & Support</div>
+
+      <button class="nav-item" onclick="openWhatsApp()">
+        <span class="nav-icon">◉</span> Contact Support
       </button>
 
-      <div style="height:25px"></div>
-
-      <div class="sidebar-label">SUPPORT</div>
-
-      <button class="nav-btn" data-page="support">
-        <span class="nav-icon">☏</span> Contact Support
+      <button class="nav-item" onclick="logout()">
+        <span class="nav-icon">↪</span> Logout
       </button>
+
+      <div class="support-box">
+        <strong>Need Help?</strong>
+        Talk to our counselling experts.
+
+        <button class="wa-btn" onclick="openWhatsApp()">
+          ◉ WhatsApp Us
+        </button>
+
+        <div style="text-align:center;margin-top:8px;opacity:.7">
+          RN Counselling Support
+        </div>
+      </div>
 
     </aside>
 
 
-    <!-- MAIN CONTENT -->
+    <!-- CONTENT -->
 
-    <main class="main-content">
+    <main class="content">
 
       <!-- DASHBOARD -->
 
-      <section id="page-dashboard" class="page active">
+      <section id="page-dashboard" class="page">
 
-        <div class="dashboard-welcome">
-
-          <div class="welcome-label">RN COUNSELLING STUDENT PORTAL</div>
-
-          <div class="welcome-name">
-            Welcome, <span id="welcomeName">Student</span>
+        <div class="page-head">
+          <div>
+            <h1>Student Dashboard 👋</h1>
+            <p>Welcome back, <strong id="welcomeName">Student</strong></p>
           </div>
 
-          <div class="welcome-description">
-            Your counselling journey, information and updates — all in one place.
+          <div class="stream-tag" id="dashboardStream">RN Counselling</div>
+        </div>
+
+
+        <div class="stats">
+
+          <div class="card stat">
+            <div class="stat-icon">▣</div>
+            <div>
+              <h4>Application Status</h4>
+              <div class="big green">Registered</div>
+              <small>Registration completed</small>
+            </div>
+          </div>
+
+          <div class="card stat">
+            <div class="stat-icon">♟</div>
+            <div>
+              <h4>NEET Score</h4>
+              <div class="big" id="score">—</div>
+              <small id="rankText">Rank: —</small>
+            </div>
+          </div>
+
+          <div class="card stat">
+            <div class="stat-icon">◎</div>
+            <div>
+              <h4>Counselling Type</h4>
+              <div class="big" style="font-size:15px" id="counsellingType">—</div>
+              <small id="courseText">—</small>
+            </div>
+          </div>
+
+          <div class="card stat">
+            <div class="stat-icon">₹</div>
+            <div>
+              <h4>Package Amount</h4>
+              <div class="big" id="dashboardAmount">—</div>
+              <small id="dashboardPackage">Package details</small>
+            </div>
           </div>
 
         </div>
 
 
-        <div class="stat-grid">
-
-          <div class="stat-card">
-            <div class="stat-label">Registered Mobile</div>
-            <div class="stat-value" id="statMobile">—</div>
+        <div class="card progress-card">
+          <div class="section-title">
+            <h3>My Counselling Progress</h3>
+            <button class="outline-btn" onclick="showPage('counselling')">
+              View Process
+            </button>
           </div>
-
-          <div class="stat-card">
-            <div class="stat-label">Counselling Service</div>
-            <div class="stat-value" id="statCourse">—</div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-label">Payment Status</div>
-            <div class="stat-value" id="statPayment">—</div>
-          </div>
-
+          <div id="dashboardProgress" class="steps"></div>
         </div>
 
 
-        <div class="grid">
+        <div class="grid-2">
 
-          <div class="card">
-
-            <div class="card-title">My Counselling</div>
-
-            <div id="dashboardCounselling">
-              <div class="empty-state">
-                Your counselling information will appear here.
-              </div>
+          <div class="card panel">
+            <div class="section-title">
+              <h3>My Counselling Package</h3>
             </div>
 
+            <div class="info-row">
+              <span>Package</span>
+              <strong id="dashboardPackageName">—</strong>
+            </div>
+
+            <div class="info-row">
+              <span>Amount</span>
+              <strong id="dashboardPackageAmount">—</strong>
+            </div>
+
+            <div class="info-row">
+              <span>Payment Status</span>
+              <strong id="dashboardPaymentStatus">—</strong>
+            </div>
           </div>
 
 
-          <div class="card">
-
-            <div class="card-title">Counselling Progress</div>
-
-            <div id="dashboardProgress">
-              <div class="empty-state">
-                <div class="empty-icon">◷</div>
-                Progress information will appear here when available.
-              </div>
+          <div class="card panel">
+            <div class="section-title">
+              <h3>College Predictor</h3>
             </div>
 
+            <p style="font-size:13px;color:var(--muted);line-height:1.6">
+              Access the college predictor available for your registered
+              counselling stream.
+            </p>
+
+            <button class="primary-btn" style="width:auto"
+                    onclick="openCollegePredictor()">
+              Open My Predictor →
+            </button>
           </div>
 
         </div>
@@ -1045,24 +891,108 @@ button{
 
       <!-- PROFILE -->
 
-      <section id="page-profile" class="page">
+      <section id="page-profile" class="page" style="display:none">
 
-        <h2 class="page-heading">My Profile</h2>
+        <div class="page-head">
+          <div>
+            <h1>My Profile</h1>
+            <p>Your registered counselling information</p>
+          </div>
+          <div class="stream-tag" id="profileStream">—</div>
+        </div>
 
-        <p class="page-subheading">
-          Your registered student information.
-        </p>
 
-        <div class="card">
+        <div class="grid-2">
 
-          <div class="card-title">Personal Information</div>
+          <div class="card panel">
+            <div class="section-title">
+              <h3>Personal Details</h3>
+            </div>
 
-          <div class="profile-grid" id="profileGrid">
-            <div class="empty-state">
-              Profile information is not available.
+            <div class="profile-row">
+              <label>Full Name</label>
+              <strong id="pName">—</strong>
+            </div>
+
+            <div class="profile-row">
+              <label>Contact Number</label>
+              <strong id="pMobile">—</strong>
+            </div>
+
+            <div class="profile-row">
+              <label>Email</label>
+              <strong id="pEmail">—</strong>
+            </div>
+
+            <div class="profile-row">
+              <label>State</label>
+              <strong id="pState">—</strong>
+            </div>
+
+            <div class="profile-row">
+              <label>Category</label>
+              <strong id="pCategory">—</strong>
             </div>
           </div>
 
+
+          <div class="card panel">
+            <div class="section-title">
+              <h3>NEET / Course Details</h3>
+            </div>
+
+            <div class="profile-row">
+              <label>Course</label>
+              <strong id="pCourse">—</strong>
+            </div>
+
+            <div class="profile-row">
+              <label>NEET Rank</label>
+              <strong id="pRank">—</strong>
+            </div>
+
+            <div class="profile-row">
+              <label>NEET Score</label>
+              <strong id="pScore">—</strong>
+            </div>
+
+            <div class="profile-row">
+              <label>Required / Preferred Branch</label>
+              <strong id="pBranches">—</strong>
+            </div>
+
+            <div class="profile-row">
+              <label>Counselling Type</label>
+              <strong id="pCounselling">—</strong>
+            </div>
+          </div>
+
+        </div>
+
+
+        <div class="card panel">
+          <div class="section-title">
+            <h3>Account & Package Details</h3>
+          </div>
+
+          <div class="profile-grid">
+
+            <div class="profile-row">
+              <label>Package Name</label>
+              <strong id="pPackage">—</strong>
+            </div>
+
+            <div class="profile-row">
+              <label>Final Amount</label>
+              <strong id="pAmount">—</strong>
+            </div>
+
+            <div class="profile-row">
+              <label>Payment Status</label>
+              <strong id="pPayment">—</strong>
+            </div>
+
+          </div>
         </div>
 
       </section>
@@ -1070,18 +1000,53 @@ button{
 
       <!-- COUNSELLING -->
 
-      <section id="page-counselling" class="page">
+      <section id="page-counselling" class="page" style="display:none">
 
-        <h2 class="page-heading">My Counselling</h2>
+        <div class="page-head">
+          <div>
+            <h1>My Counselling</h1>
+            <p>Track your counselling journey</p>
+          </div>
+        </div>
 
-        <p class="page-subheading">
-          View your counselling services and progress.
-        </p>
+        <div class="card progress-card">
+          <div class="section-title">
+            <h3>Counselling Timeline</h3>
+          </div>
+          <div id="counsellingProgress" class="steps"></div>
+        </div>
 
-        <div id="counsellingServices">
+        <div class="grid-2">
 
-          <div class="empty-state">
-            Counselling information will appear here.
+          <div class="card panel">
+            <h3 style="margin-top:0">Counselling Package</h3>
+
+            <div class="info-row">
+              <span>Package</span>
+              <strong id="cPackage">—</strong>
+            </div>
+
+            <div class="info-row">
+              <span>Amount</span>
+              <strong id="cAmount">—</strong>
+            </div>
+
+            <div class="info-row">
+              <span>Payment Status</span>
+              <strong id="cPayment">—</strong>
+            </div>
+          </div>
+
+          <div class="card panel">
+            <h3 style="margin-top:0">Next Action</h3>
+            <p class="muted" style="font-size:13px;line-height:1.6">
+              Keep your counselling documents ready. Follow the instructions
+              shared by RN Counselling during the admission process.
+            </p>
+
+            <button class="outline-btn" onclick="showPage('documents')">
+              View Required Documents
+            </button>
           </div>
 
         </div>
@@ -1091,76 +1056,34 @@ button{
 
       <!-- COLLEGE CHOICES -->
 
-      <section id="page-choices" class="page">
+      <section id="page-choices" class="page" style="display:none">
 
-        <h2 class="page-heading">College Choices</h2>
+        <div class="page-head">
+          <div>
+            <h1>College Predictor</h1>
+            <p>Your counselling-specific college prediction tool</p>
+          </div>
+        </div>
 
-        <p class="page-subheading">
-          Access your counselling college predictor tools.
-        </p>
-
-
-        <div class="predictor-grid">
-
-          <!-- PG -->
-
+        <div class="card panel">
           <div class="predictor-card">
-
-            <span class="predictor-tag">AVAILABLE</span>
-
-            <div class="predictor-title">PG Predictor</div>
-
-            <div class="predictor-description">
-              MD-MS and MDS college predictor. Access your PG college
-              prediction and counselling information.
+            <div>
+              <h3 id="predictorTitle">My College Predictor</h3>
+              <p id="predictorDescription">
+                Open your counselling-specific predictor.
+              </p>
             </div>
 
-            <button class="predictor-btn" onclick="openPredictor('PG')">
-              Open PG Predictor →
+            <button id="predictorButton" class="predictor-btn"
+                    onclick="openCollegePredictor()">
+              Open Predictor →
             </button>
-
           </div>
 
-
-          <!-- UG -->
-
-          <div class="predictor-card">
-
-            <span class="predictor-tag soon">COMING SOON</span>
-
-            <div class="predictor-title">UG Predictor</div>
-
-            <div class="predictor-description">
-              MBBS, BDS and AYUSH college prediction.
-              This section is reserved for the upcoming UG predictor.
-            </div>
-
-            <button class="predictor-btn disabled" disabled>
-              Coming Soon
-            </button>
-
+          <div id="predictorNotice" class="notice-box" style="margin-top:18px">
+            Your predictor is selected according to your registered
+            counselling type.
           </div>
-
-
-          <!-- SS -->
-
-          <div class="predictor-card">
-
-            <span class="predictor-tag soon">COMING SOON</span>
-
-            <div class="predictor-title">SS Predictor</div>
-
-            <div class="predictor-description">
-              Super Speciality college prediction for NEET SS
-              and relevant Post-PG counselling examinations.
-            </div>
-
-            <button class="predictor-btn disabled" disabled>
-              Coming Soon
-            </button>
-
-          </div>
-
         </div>
 
       </section>
@@ -1168,129 +1091,62 @@ button{
 
       <!-- DOCUMENTS -->
 
-      <section id="page-documents" class="page">
+      <section id="page-documents" class="page" style="display:none">
 
-        <h2 class="page-heading">Document Checklist</h2>
+        <div class="page-head">
+          <div>
+            <h1>My Documents</h1>
+            <p>Document checklist for your counselling process</p>
+          </div>
+        </div>
 
-        <p class="page-subheading">
-          Check the documents required for your counselling.
-        </p>
+        <div class="notice-box" style="margin-bottom:16px">
+          Please keep the following documents ready. This is a reference
+          checklist; the final requirements may vary according to the
+          counselling authority and applicable category.
+        </div>
 
-        <div class="card">
-
-          <div class="card-title">My Documents</div>
-
-          <div id="documentList" class="document-list">
-
-            <div class="empty-state">
-              Document information will appear here.
-            </div>
-
+        <div class="card panel">
+          <div class="section-title">
+            <h3>Required Documents</h3>
+            <span class="stream-tag" id="documentStream">—</span>
           </div>
 
+          <div id="documentsList"></div>
         </div>
 
       </section>
-
-
-      <!-- PAYMENTS -->
-
-      <section id="page-payments" class="page">
-
-        <h2 class="page-heading">Payments</h2>
-
-        <p class="page-subheading">
-          View payment information available in your registration record.
-        </p>
-
-        <div class="card">
-
-          <div class="card-title">Payment Details</div>
-
-          <div id="paymentDetails">
-
-            <div class="empty-state">
-              Payment information is not available.
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-      <!-- SUPPORT -->
-
-      <section id="page-support" class="page">
-
-        <h2 class="page-heading">Contact Support</h2>
-
-        <p class="page-subheading">
-          Need assistance with your counselling?
-        </p>
-
-        <div class="contact-card">
-
-          <h3>RN Counselling Support</h3>
-
-          <p>
-            Contact our team for assistance regarding your counselling,
-            registration and college choices.
-          </p>
-
-          <a
-            class="whatsapp-btn"
-            href="https://wa.me/919763077764"
-            target="_blank"
-            rel="noopener"
-          >
-            WhatsApp Support
-          </a>
-
-        </div>
-
-      </section>
-
-
-      <div class="footer">
-        © RN Counselling | RN Enterprises
-        <br>
-        Data. Strategy. Technology.
-      </div>
 
     </main>
-
   </div>
 
 
-  <!-- MOBILE NAVIGATION -->
+  <!-- MOBILE NAV -->
 
-  <nav class="mobile-bottom">
+  <nav class="mobile-nav">
 
-    <button class="mobile-nav-btn active" data-page="dashboard">
-      <span>⌂</span>
-      <span>Home</span>
+    <button class="active" data-mobile-page="dashboard"
+            onclick="showPage('dashboard')">
+      ⌂<span>Home</span>
     </button>
 
-    <button class="mobile-nav-btn" data-page="counselling">
-      <span>▣</span>
-      <span>Counselling</span>
+    <button data-mobile-page="profile"
+            onclick="showPage('profile')">
+      ♙<span>Profile</span>
     </button>
 
-    <button class="mobile-nav-btn" data-page="choices">
-      <span>⌖</span>
-      <span>Choices</span>
+    <button data-mobile-page="choices"
+            onclick="showPage('choices')">
+      ▣<span>Choices</span>
     </button>
 
-    <button class="mobile-nav-btn" data-page="documents">
-      <span>▤</span>
-      <span>Documents</span>
+    <button data-mobile-page="documents"
+            onclick="showPage('documents')">
+      ▤<span>Documents</span>
     </button>
 
-    <button class="mobile-nav-btn" data-page="profile">
-      <span>♙</span>
-      <span>Profile</span>
+    <button onclick="toggleSidebar()">
+      ☰<span>More</span>
     </button>
 
   </nav>
@@ -1303,57 +1159,752 @@ button{
 
 <script>
 
-/* =========================================
-   RN COUNSELLING CONFIGURATION
-========================================= */
+/* ==========================================================
+   CONFIGURATION
+========================================================== */
 
 const CONFIG = {
-
   GOOGLE_SCRIPT_URL:
-  "https://script.google.com/macros/s/AKfycbypG9Gi-GSlAXP94tX_idegFsSZ2AiwbEVHxrDs3BdDo87bRK2xI38IzQDiqki8DWUofw/exec",
+    "https://script.google.com/macros/s/AKfycbypG9Gi-GSlAXP94tX_idegFsSZ2AiwbEVHxrDs3BdDo87bRK2xI38IzQDiqki8DWUofw/exec",
 
-  WHATSAPP_NUMBER: "919763077764",
+  WHATSAPP_NUMBER:"919763077764"
+};
 
-  DEMO_MODE: false
+
+/* ==========================================================
+   STUDENT DATA
+========================================================== */
+
+let student = {};
+let studentStream = "";
+
+
+/* ==========================================================
+   SHEET COLUMN MAPPING
+
+   B = Full Name
+   C = Email
+   D = Mobile
+   E = State
+   F = Course
+   G = NEET Rank
+   H = NEET Score
+   I = Category
+   J = Package Name
+   N = Final Amount
+   P = Additional Information
+   R = Password
+   S = Counselling Type
+
+   Array positions start from zero.
+========================================================== */
+
+function normalizeStudent(raw,loginMobile){
+
+  if(!raw) return {};
+
+  // If Apps Script returns a row array.
+  if(Array.isArray(raw)){
+
+    return {
+      name:raw[1] || "",
+      email:raw[2] || "",
+      mobile:raw[3] || loginMobile || "",
+      state:raw[4] || "",
+      course:raw[5] || "",
+      rank:raw[6] || "",
+      score:raw[7] || "",
+      category:raw[8] || "",
+      packageName:raw[9] || "",
+      finalAmount:raw[13] || "",
+      additionalInfo:raw[15] || "",
+      counsellingType:raw[18] || ""
+    };
+
+  }
+
+  // If Apps Script returns an object.
+  const data = {...raw};
+
+  function getValue(aliases){
+
+    const keys = Object.keys(data);
+
+    for(const alias of aliases){
+
+      if(data[alias] !== undefined && data[alias] !== null
+         && String(data[alias]).trim() !== ""){
+        return data[alias];
+      }
+
+      const normalizedAlias = alias.toLowerCase().replace(/[^a-z0-9]/g,"");
+
+      const matchedKey = keys.find(key =>
+        key.toLowerCase().replace(/[^a-z0-9]/g,"")
+        === normalizedAlias
+      );
+
+      if(matchedKey &&
+         data[matchedKey] !== undefined &&
+         data[matchedKey] !== null &&
+         String(data[matchedKey]).trim() !== ""){
+        return data[matchedKey];
+      }
+    }
+
+    return "";
+  }
+
+  return {
+    ...data,
+
+    name:getValue(["name","fullName","studentName","Full Name","B"]),
+
+    email:getValue(["email","Email","C"]),
+
+    mobile:getValue(["mobile","phone","Mobile","D"]) || loginMobile || "",
+
+    state:getValue(["state","domicileState","State","E"]),
+
+    course:getValue(["course","Course","F"]),
+
+    rank:getValue(["rank","neetRank","NEET Rank","G"]),
+
+    score:getValue(["score","neetScore","NEET Score","H"]),
+
+    category:getValue(["category","caste","Category","I"]),
+
+    packageName:getValue(["packageName","package","plan","Package Name","J"]),
+
+    finalAmount:getValue(["finalAmount","amount","paidAmount","Final Amount","N"]),
+
+    additionalInfo:getValue(["additionalInfo","requiredBranch","preferredBranch","dreamBranch","Additional Information","P"]),
+
+    counsellingType:getValue(["counsellingType","counselingType","Counselling Type","S"])
+  };
+
+}
+
+
+/* ==========================================================
+   STREAM DETECTION
+
+   Counselling Type (S) is checked first.
+   Course (F) is used as fallback.
+========================================================== */
+
+function detectStream(data){
+
+  const counselling = String(data.counsellingType || "").toUpperCase();
+  const course = String(data.course || "").toUpperCase();
+
+  const combined = counselling + " " + course;
+
+  // Super Speciality
+  if(
+    /\bSS\b/.test(counselling) ||
+    combined.includes("NEET SS") ||
+    combined.includes("INI SS") ||
+    combined.includes("INI-SS") ||
+    combined.includes("SUPER SPECIAL")
+  ){
+    return "SS";
+  }
+
+  // UG
+  if(
+    /\bUG\b/.test(counselling) ||
+    combined.includes("MBBS") ||
+    combined.includes("BDS") ||
+    combined.includes("AYUSH") ||
+    combined.includes("BAMS") ||
+    combined.includes("BHMS") ||
+    combined.includes("BUMS")
+  ){
+    return "UG";
+  }
+
+  // PG
+  if(
+    /\bPG\b/.test(counselling) ||
+    combined.includes("MD-MS") ||
+    combined.includes("MD MS") ||
+    combined.includes("MD/MS") ||
+    combined.includes("MDS") ||
+    combined.includes("NEET PG") ||
+    combined.includes("INI-CET") ||
+    combined.includes("INICET")
+  ){
+    return "PG";
+  }
+
+  return "";
+}
+
+
+/* ==========================================================
+   DOCUMENT CHECKLISTS
+
+   Display only. No upload or Drive connection.
+========================================================== */
+
+const DOCUMENT_LISTS = {
+
+  PG:[
+    "NEET PG Admit Card",
+    "NEET PG Scorecard / Rank Letter",
+    "MBBS All Year Mark Sheets",
+    "MBBS Degree / Provisional Certificate",
+    "Internship Completion Certificate",
+    "Medical Registration Certificate",
+    "NMC / State Medical Council Registration",
+    "NEET PG Application Form",
+    "ID Proof",
+    "Photograph",
+    "Signature",
+    "Caste Certificate (if applicable)",
+    "Caste Validity (if applicable)",
+    "EWS Certificate (if applicable)",
+    "PwD Certificate (if applicable)"
+  ],
+
+  UG:[
+    "NEET UG Admit Card",
+    "NEET UG Scorecard / Rank Letter",
+    "Class 10 Mark Sheet / Certificate",
+    "Class 12 Mark Sheet / Certificate",
+    "School Leaving Certificate",
+    "Nationality / Domicile Certificate",
+    "ID Proof",
+    "Passport Size Photograph",
+    "Signature",
+    "Caste Certificate (if applicable)",
+    "Caste Validity (if applicable)",
+    "EWS Certificate (if applicable)",
+    "PwD Certificate (if applicable)"
+  ],
+
+  SS:[
+    "NEET SS / Relevant Entrance Admit Card",
+    "Entrance Scorecard / Rank Letter",
+    "MBBS Degree Certificate",
+    "MD / MS / DNB Degree Certificate",
+    "MBBS Mark Sheets",
+    "MD / MS / DNB Mark Sheets",
+    "Medical Registration Certificate",
+    "Internship / Experience Certificate (if applicable)",
+    "ID Proof",
+    "Photograph",
+    "Signature",
+    "Caste Certificate (if applicable)",
+    "EWS Certificate (if applicable)",
+    "PwD Certificate (if applicable)"
+  ]
 
 };
 
 
-/* =========================================
-   GLOBAL DATA
-========================================= */
+/* ==========================================================
+   COUNSELLING PROGRESS
 
-let student = {};
-let choices = [];
-let documents = [];
+   Fixed HTML progress. No Sheet/API dependency.
+========================================================== */
 
+const PROGRESS_STAGES = [
+  "RN Registration",
+  "Payment",
+  "Document Preparation",
+  "Application Form",
+  "Choice Filling",
+  "Result / Seat Allotment",
+  "Admission"
+];
 
-/* =========================================
-   API FUNCTION
-   EXISTING APPS SCRIPT
-========================================= */
+function renderProgress(elementId){
 
-async function api(action, data = {}) {
+  const box = document.getElementById(elementId);
 
-  const payload = {
-    action: action,
-    ...data
-  };
+  if(!box) return;
 
-  const response = await fetch(CONFIG.GOOGLE_SCRIPT_URL, {
+  box.innerHTML = "";
 
-    method: "POST",
+  PROGRESS_STAGES.forEach((stage,index)=>{
 
-    headers: {
-      "Content-Type": "text/plain;charset=utf-8"
-    },
+    const completed = index < 2;
 
-    body: JSON.stringify(payload)
+    const item = document.createElement("div");
+    item.className = "step" + (completed ? " done" : "");
+
+    item.innerHTML = `
+      <div class="circle">${completed ? "✓" : index+1}</div>
+      <b>${escapeHtml(stage)}</b>
+      <span>${completed ? "Completed" : "Pending"}</span>
+    `;
+
+    box.appendChild(item);
 
   });
 
-  if (!response.ok) {
-    throw new Error("Server connection failed.");
+}
+
+
+/* ==========================================================
+   LOGIN
+========================================================== */
+
+async function login(){
+
+  const mobile = document.getElementById("loginId").value.trim();
+  const password = document.getElementById("loginPassword").value.trim();
+
+  const error = document.getElementById("loginError");
+  const button = document.getElementById("loginButton");
+
+  error.style.display = "none";
+  error.textContent = "";
+
+  if(!mobile){
+    showLoginError("Please enter your registered mobile number.");
+    return;
+  }
+
+  if(!password){
+    showLoginError("Please enter your password.");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Checking details...";
+
+  try{
+
+    // Existing Apps Script login action — unchanged.
+    const result = await api("login",{
+      mobile:mobile,
+      password:password
+    });
+
+    if(result && result.success === true){
+
+      student = normalizeStudent(result.student,mobile);
+
+      studentStream = detectStream(student);
+
+      if(!studentStream){
+
+        showLoginError(
+          "Your counselling type could not be identified from your registration. Please contact RN Counselling support."
+        );
+
+        return;
+      }
+
+      localStorage.setItem("rn_logged_in","1");
+      localStorage.setItem("rn_student_mobile",student.mobile);
+
+      openDashboard();
+
+    }else{
+
+      showLoginError(
+        result.message ||
+        "Login failed. Please check your mobile number and password."
+      );
+
+    }
+
+  }catch(e){
+
+    console.error(e);
+
+    showLoginError(
+      "Unable to connect to Student Dashboard server. Please try again."
+    );
+
+  }finally{
+
+    button.disabled = false;
+    button.textContent = "Login to Dashboard";
+
+  }
+
+}
+
+
+function showLoginError(message){
+
+  const error = document.getElementById("loginError");
+
+  error.textContent = message;
+  error.style.display = "block";
+
+}
+
+
+/* ==========================================================
+   OPEN DASHBOARD
+========================================================== */
+
+function openDashboard(){
+
+  document.getElementById("loginScreen").style.display = "none";
+  document.getElementById("app").style.display = "block";
+
+  loadStudentData();
+
+  renderProgress("dashboardProgress");
+  renderProgress("counsellingProgress");
+
+  renderDocuments();
+
+  showPage("dashboard");
+
+}
+
+
+/* ==========================================================
+   LOGOUT
+========================================================== */
+
+function logout(){
+
+  localStorage.removeItem("rn_logged_in");
+  localStorage.removeItem("rn_session_token");
+  localStorage.removeItem("rn_student_mobile");
+  localStorage.removeItem("rn_predictor_student");
+  localStorage.removeItem("rn_predictor_mobile");
+
+  student = {};
+  studentStream = "";
+
+  document.getElementById("app").style.display = "none";
+  document.getElementById("loginScreen").style.display = "flex";
+  document.getElementById("loginPassword").value = "";
+
+}
+
+
+/* ==========================================================
+   PAGE NAVIGATION
+========================================================== */
+
+function showPage(page){
+
+  document.querySelectorAll(".page").forEach(p=>{
+    p.style.display = "none";
+  });
+
+  const target = document.getElementById("page-"+page);
+
+  if(!target) return;
+
+  target.style.display = "block";
+
+  document.querySelectorAll(".nav-item").forEach(item=>{
+    item.classList.toggle("active",item.dataset.page === page);
+  });
+
+  document.querySelectorAll(".mobile-nav button").forEach(button=>{
+    button.classList.toggle("active",button.dataset.mobilePage === page);
+  });
+
+  document.getElementById("sidebar").classList.remove("open");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
+
+/* ==========================================================
+   SIDEBAR
+========================================================== */
+
+function toggleSidebar(){
+
+  document.getElementById("sidebar").classList.toggle("open");
+
+}
+
+
+/* ==========================================================
+   STUDENT PROFILE AND DASHBOARD DATA
+========================================================== */
+
+function loadStudentData(){
+
+  const s = student || {};
+
+  const name = s.name || "Student";
+
+  const initials = name
+    .split(" ")
+    .filter(Boolean)
+    .map(x=>x[0])
+    .join("")
+    .substring(0,2)
+    .toUpperCase();
+
+  const course = s.course || "—";
+  const counselling = s.counsellingType || "—";
+  const packageName = s.packageName || "—";
+  const amount = formatAmount(s.finalAmount);
+  const paymentStatus = s.paymentStatus || "—";
+
+  // Header
+  setText("avatar",initials || "ST");
+  setText("topName",name);
+  setText("welcomeName",name);
+
+  // Stream labels
+  const streamName = getStreamName();
+
+  setText("dashboardStream",streamName);
+  setText("profileStream",streamName);
+  setText("documentStream",streamName);
+
+  // Dashboard
+  setText("score",s.score || "—");
+  setText("rankText","Rank: "+(s.rank || "—"));
+  setText("counsellingType",counselling);
+  setText("courseText",course);
+
+  setText("dashboardAmount",amount);
+  setText("dashboardPackage",packageName);
+
+  setText("dashboardPackageName",packageName);
+  setText("dashboardPackageAmount",amount);
+  setText("dashboardPaymentStatus",paymentStatus);
+
+  // Personal profile
+  setText("pName",s.name || "—");
+  setText("pMobile",s.mobile || "—");
+  setText("pEmail",s.email || "—");
+  setText("pState",s.state || "—");
+  setText("pCategory",s.category || "—");
+
+  // Course profile
+  setText("pCourse",course);
+  setText("pRank",s.rank || "—");
+  setText("pScore",s.score || "—");
+  setText("pBranches",s.additionalInfo || "—");
+  setText("pCounselling",counselling);
+
+  // Package profile
+  setText("pPackage",packageName);
+  setText("pAmount",amount);
+  setText("pPayment",paymentStatus);
+
+  // Counselling page
+  setText("cPackage",packageName);
+  setText("cAmount",amount);
+  setText("cPayment",paymentStatus);
+
+  configurePredictor();
+
+}
+
+
+/* ==========================================================
+   PREDICTOR CONFIGURATION
+
+   Only the student's own stream is displayed.
+========================================================== */
+
+function getStreamName(){
+
+  if(studentStream === "UG") return "UG Counselling";
+  if(studentStream === "PG") return "PG Counselling";
+  if(studentStream === "SS") return "Super Speciality Counselling";
+
+  return "RN Counselling";
+
+}
+
+
+function configurePredictor(){
+
+  const title = document.getElementById("predictorTitle");
+  const description = document.getElementById("predictorDescription");
+  const button = document.getElementById("predictorButton");
+  const notice = document.getElementById("predictorNotice");
+
+  if(studentStream === "PG"){
+
+    title.textContent = "PG College Predictor";
+
+    description.textContent =
+      "Access your MD-MS / MDS college predictor using your registered student details.";
+
+    button.disabled = false;
+    button.textContent = "Open PG Predictor →";
+
+    notice.textContent =
+      "Your registered counselling stream is PG. Only the PG predictor is available in your dashboard.";
+
+  }
+
+  else if(studentStream === "UG"){
+
+    title.textContent = "UG College Predictor";
+
+    description.textContent =
+      "Access your MBBS-BDS / AYUSH college predictor.";
+
+    button.disabled = false;
+    button.textContent = "Open UG Predictor →";
+
+    notice.textContent =
+      "Your registered counselling stream is UG. Only the UG predictor is shown here.";
+
+  }
+
+  else if(studentStream === "SS"){
+
+    title.textContent = "Super Speciality Predictor";
+
+    description.textContent =
+      "Access your NEET SS / INI-SS / relevant Post-PG predictor.";
+
+    button.disabled = false;
+    button.textContent = "Open SS Predictor →";
+
+    notice.textContent =
+      "Your registered counselling stream is Super Speciality. Only the SS predictor is shown here.";
+
+  }
+
+}
+
+
+/* ==========================================================
+   OPEN CORRECT PREDICTOR
+========================================================== */
+
+function openCollegePredictor(){
+
+  if(!student || !student.mobile){
+    toast("Student information not found. Please login again.");
+    return;
+  }
+
+  let predictorFile = "";
+
+  if(studentStream === "PG"){
+    predictorFile = "pgpredictor.html";
+  }
+
+  else if(studentStream === "UG"){
+    predictorFile = "ugpredictor.html";
+  }
+
+  else if(studentStream === "SS"){
+    predictorFile = "sspredictor.html";
+  }
+
+  else{
+    toast("Counselling type not identified. Please contact support.");
+    return;
+  }
+
+  // Preserve existing localStorage handoff.
+  localStorage.setItem(
+    "rn_predictor_student",
+    JSON.stringify(student)
+  );
+
+  localStorage.setItem(
+    "rn_predictor_mobile",
+    student.mobile
+  );
+
+  window.location.href =
+    predictorFile + "?mobile=" +
+    encodeURIComponent(student.mobile);
+
+}
+
+
+/* ==========================================================
+   DOCUMENTS — STATIC DISPLAY ONLY
+========================================================== */
+
+function renderDocuments(){
+
+  const box = document.getElementById("documentsList");
+
+  if(!box) return;
+
+  const list = DOCUMENT_LISTS[studentStream] || [];
+
+  box.innerHTML = "";
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "document-list";
+
+  list.forEach((name,index)=>{
+
+    const row = document.createElement("div");
+    row.className = "document-row";
+
+    const info = document.createElement("div");
+
+    info.innerHTML = `
+      <span class="document-number">${index+1}</span>
+      <span class="document-name">${escapeHtml(name)}</span>
+      <span class="document-required">Keep this document ready for counselling.</span>
+    `;
+
+    const status = document.createElement("span");
+    status.className = "document-status";
+    status.textContent = "To be prepared";
+
+    row.appendChild(info);
+    row.appendChild(status);
+
+    wrapper.appendChild(row);
+
+  });
+
+  box.appendChild(wrapper);
+
+}
+
+
+/* ==========================================================
+   GOOGLE APPS SCRIPT API
+
+   Existing URL, POST format and login action retained.
+========================================================== */
+
+async function api(action,data={}){
+
+  if(
+    !CONFIG.GOOGLE_SCRIPT_URL ||
+    CONFIG.GOOGLE_SCRIPT_URL.includes("PASTE_YOUR")
+  ){
+
+    throw new Error("Google Apps Script URL not configured.");
+
+  }
+
+  const payload = {
+    action:action,
+    ...data
+  };
+
+  const response = await fetch(
+    CONFIG.GOOGLE_SCRIPT_URL,
+    {
+      method:"POST",
+      headers:{
+        "Content-Type":"text/plain;charset=utf-8"
+      },
+      body:JSON.stringify(payload)
+    }
+  );
+
+  if(!response.ok){
+    throw new Error("Server returned an error: "+response.status);
   }
 
   return await response.json();
@@ -1361,800 +1912,111 @@ async function api(action, data = {}) {
 }
 
 
-/* =========================================
-   LOGIN
-========================================= */
+/* ==========================================================
+   WHATSAPP SUPPORT
+========================================================== */
 
-document.getElementById("loginForm")
-.addEventListener("submit", async function(e) {
+function openWhatsApp(){
 
-  e.preventDefault();
+  const text =
+    "Hello RN Counselling, I need help with my student dashboard. Mobile: "+
+    (student.mobile || "Not available");
 
-  const mobile = document.getElementById("mobile").value.trim();
-  const password = document.getElementById("password").value.trim();
-
-  const loginBtn = document.getElementById("loginBtn");
-  const loginError = document.getElementById("loginError");
-
-  loginError.textContent = "";
-
-  if (!/^[0-9]{10}$/.test(mobile)) {
-
-    loginError.textContent =
-      "Please enter a valid 10-digit mobile number.";
-
-    return;
-
-  }
-
-  loginBtn.disabled = true;
-  loginBtn.textContent = "Please wait...";
-
-  try {
-
-    const result = await api("login", {
-      mobile: mobile,
-      password: password
-    });
-
-    if (!result || !result.success) {
-
-      loginError.textContent =
-        result?.message || "Invalid mobile number or password.";
-
-      return;
-
-    }
-
-    student = result.student || {};
-    choices = Array.isArray(result.choices) ? result.choices : [];
-    documents = Array.isArray(result.documents) ? result.documents : [];
-
-    localStorage.setItem(
-      "rn_predictor_student",
-      JSON.stringify(student)
-    );
-
-    localStorage.setItem(
-      "rn_predictor_mobile",
-      mobile
-    );
-
-    localStorage.setItem(
-      "rn_dashboard_mobile",
-      mobile
-    );
-
-    localStorage.setItem(
-      "rn_dashboard_student",
-      JSON.stringify(student)
-    );
-
-    showDashboard();
-
-  } catch(error) {
-
-    console.error(error);
-
-    loginError.textContent =
-      "Unable to connect. Please try again.";
-
-  } finally {
-
-    loginBtn.disabled = false;
-    loginBtn.textContent = "Login to Dashboard";
-
-  }
-
-});
-
-
-/* =========================================
-   SHOW DASHBOARD
-========================================= */
-
-function showDashboard() {
-
-  document.getElementById("loginScreen").classList.add("hidden");
-  document.getElementById("app").classList.remove("hidden");
-
-  renderDashboard();
+  window.open(
+    "https://wa.me/"+CONFIG.WHATSAPP_NUMBER+
+    "?text="+encodeURIComponent(text),
+    "_blank"
+  );
 
 }
 
 
-/* =========================================
-   DASHBOARD RENDERING
-========================================= */
-
-function renderDashboard() {
-
-  const name = getStudentName();
-
-  document.getElementById("welcomeName").textContent = name;
-  document.getElementById("topUserName").textContent = name;
-
-  document.getElementById("statMobile").textContent =
-    localStorage.getItem("rn_dashboard_mobile") || "—";
-
-  document.getElementById("statCourse").textContent =
-    getCourseName() || "—";
-
-  document.getElementById("statPayment").textContent =
-    getPaymentStatus() || "Not available";
-
-  renderProfile();
-  renderCounselling();
-  renderProgress();
-  renderDocuments();
-  renderPayments();
-
-}
-
-
-/* =========================================
-   STUDENT FIELD HELPERS
-========================================= */
-
-function getField(obj, names) {
-
-  if (!obj) return "";
-
-  for (const name of names) {
-
-    if (
-      obj[name] !== undefined &&
-      obj[name] !== null &&
-      String(obj[name]).trim() !== ""
-    ) {
-
-      return obj[name];
-
-    }
-
-  }
-
-  return "";
-
-}
-
-
-function getStudentName() {
-
-  return getField(student, [
-    "name",
-    "Name",
-    "studentName",
-    "Student Name",
-    "student_name",
-    "fullName",
-    "Full Name"
-  ]) || "Student";
-
-}
-
-
-function getCourseName() {
-
-  return getField(student, [
-    "course",
-    "Course",
-    "type",
-    "Type",
-    "courseName",
-    "Course Name",
-    "program",
-    "Program"
-  ]);
-
-}
-
-
-function getPaymentStatus() {
-
-  return getField(student, [
-    "paymentStatus",
-    "Payment Status",
-    "payment_status",
-    "payment",
-    "Payment",
-    "status",
-    "Status"
-  ]);
-
-}
-
-
-/* =========================================
-   PROFILE
-========================================= */
-
-function renderProfile() {
-
-  const grid = document.getElementById("profileGrid");
-
-  if (!student || Object.keys(student).length === 0) {
-
-    grid.innerHTML = `
-      <div class="empty-state">
-        Profile information is not available.
-      </div>
-    `;
-
-    return;
-
-  }
-
-  const preferredFields = [
-
-    ["Student Name", ["name","Name","studentName","Student Name","fullName"]],
-
-    ["Mobile Number", ["mobile","Mobile","mobileNumber","Mobile Number"]],
-
-    ["Email", ["email","Email","emailAddress","Email Address"]],
-
-    ["Course", ["course","Course","type","Type","courseName"]],
-
-    ["State", ["state","State"]],
-
-    ["Category", ["category","Category","caste","Caste"]],
-
-    ["Rank", ["rank","Rank","neetRank","NEET Rank"]],
-
-    ["College", ["college","College","collegeName","College Name"]]
-
-  ];
-
-  let html = "";
-
-  preferredFields.forEach(item => {
-
-    const value = getField(student, item[1]);
-
-    if (value !== "") {
-
-      html += `
-        <div class="profile-item">
-          <div class="profile-label">${escapeHTML(item[0])}</div>
-          <div class="profile-value">${escapeHTML(value)}</div>
-        </div>
-      `;
-
-    }
-
-  });
-
-  grid.innerHTML = html || `
-    <div class="empty-state">
-      No profile fields were returned by the server.
-    </div>
-  `;
-
-}
-
-
-/* =========================================
-   COUNSELLING INFORMATION
-========================================= */
-
-function renderCounselling() {
-
-  const container =
-    document.getElementById("counsellingServices");
-
-  const dashboardContainer =
-    document.getElementById("dashboardCounselling");
-
-  const course = getCourseName();
-
-  let html = `
-    <div class="service-card">
-
-      <div class="service-top">
-
-        <div>
-          <div class="service-name">
-            ${escapeHTML(course || "Registered Counselling")}
-          </div>
-
-          <div class="service-subtitle">
-            Your registered counselling information
-          </div>
-        </div>
-
-        <span class="status-badge">Registered</span>
-
-      </div>
-
-      <div class="profile-grid">
-  `;
-
-  const fields = [
-
-    ["Course", ["course","Course","type","Type","courseName"]],
-
-    ["Category", ["category","Category","caste","Caste"]],
-
-    ["Rank", ["rank","Rank","neetRank","NEET Rank"]],
-
-    ["State", ["state","State"]],
-
-    ["Package", ["package","Package","packageName","Package Name"]],
-
-    ["Payment", ["paymentStatus","Payment Status","payment_status"]]
-
-  ];
-
-  let count = 0;
-
-  fields.forEach(item => {
-
-    const value = getField(student, item[1]);
-
-    if (value !== "") {
-
-      count++;
-
-      html += `
-        <div class="profile-item">
-          <div class="profile-label">${escapeHTML(item[0])}</div>
-          <div class="profile-value">${escapeHTML(value)}</div>
-        </div>
-      `;
-
-    }
-
-  });
-
-  html += `
-      </div>
-    </div>
-  `;
-
-  if (count === 0) {
-
-    html = `
-      <div class="empty-state">
-        Your counselling registration is available,
-        but detailed service fields were not returned.
-      </div>
-    `;
-
-  }
-
-  container.innerHTML = html;
-  dashboardContainer.innerHTML = html;
-
-}
-
-
-/* =========================================
-   PROGRESS
-   DISPLAY ONLY DATA ACTUALLY RETURNED
-========================================= */
-
-function renderProgress() {
-
-  const containers = [
-
-    document.getElementById("dashboardProgress")
-
-  ];
-
-  const progress = getField(student, [
-    "progress",
-    "Progress",
-    "counsellingProgress",
-    "Counselling Progress"
-  ]);
-
-  if (!progress || typeof progress !== "object") {
-
-    containers.forEach(container => {
-
-      container.innerHTML = `
-        <div class="empty-state">
-          <div class="empty-icon">◷</div>
-          Progress updates are not currently available
-          through the existing system.
-        </div>
-      `;
-
-    });
-
-    return;
-
-  }
-
-  const stages = [
-
-    ["Registration", ["registration","Registration"]],
-
-    ["Payment Confirmation", ["payment","Payment"]],
-
-    ["Document Preparation", ["documents","Documents"]],
-
-    ["Choice Filling", ["choiceFilling","Choice Filling"]],
-
-    ["Allotment", ["allotment","Allotment"]],
-
-    ["Admission", ["admission","Admission"]]
-
-  ];
-
-  let html = `<div class="progress-list">`;
-
-  stages.forEach((stage,index) => {
-
-    const status = getField(progress,stage[1]) || "Upcoming";
-
-    const normalized = String(status).toLowerCase();
-
-    let css = "";
-
-    if (normalized.includes("complete")) {
-      css = "completed";
-    } else if (normalized.includes("progress")) {
-      css = "inprogress";
-    }
-
-    html += `
-      <div class="progress-step ${css}">
-
-        <div class="progress-marker">
-          ${css === "completed" ? "✓" : index + 1}
-        </div>
-
-        <div>
-          <div class="progress-title">
-            ${escapeHTML(stage[0])}
-          </div>
-
-          <div class="progress-status">
-            ${escapeHTML(status)}
-          </div>
-        </div>
-
-      </div>
-    `;
-
-  });
-
-  html += `</div>`;
-
-  containers.forEach(container => {
-    container.innerHTML = html;
-  });
-
-}
-
-
-/* =========================================
-   DOCUMENT CHECKLIST
-========================================= */
-
-function renderDocuments() {
-
-  const container = document.getElementById("documentList");
-
-  if (!Array.isArray(documents) || documents.length === 0) {
-
-    container.innerHTML = `
-      <div class="empty-state">
-        <div class="empty-icon">▤</div>
-        No document checklist information was returned.
-      </div>
-    `;
-
-    return;
-
-  }
-
-  let html = "";
-
-  documents.forEach(doc => {
-
-    let name = "";
-
-    let status = "";
-
-    if (typeof doc === "string") {
-
-      name = doc;
-
-    } else {
-
-      name = getField(doc, [
-        "name",
-        "Name",
-        "document",
-        "Document",
-        "documentName",
-        "Document Name",
-        "title",
-        "Title"
-      ]);
-
-      status = getField(doc, [
-        "status",
-        "Status",
-        "verified",
-        "Verified"
-      ]);
-
-    }
-
-    if (!name) return;
-
-    const normalized = String(status).toLowerCase();
-
-    const done =
-      normalized.includes("complete") ||
-      normalized.includes("verified") ||
-      normalized === "yes" ||
-      normalized === "true";
-
-    const statusText = status || "Required";
-
-    html += `
-      <div class="document-row">
-
-        <div class="document-name">
-          ${escapeHTML(name)}
-        </div>
-
-        <div class="document-status ${done ? "done" : "pending"}">
-          ${escapeHTML(statusText)}
-        </div>
-
-      </div>
-    `;
-
-  });
-
-  container.innerHTML = html || `
-    <div class="empty-state">
-      No document checklist information available.
-    </div>
-  `;
-
-}
-
-
-/* =========================================
-   PAYMENTS
-========================================= */
-
-function renderPayments() {
-
-  const container = document.getElementById("paymentDetails");
-
-  const paymentFields = [
-
-    ["Payment Status", ["paymentStatus","Payment Status","payment_status","payment","Payment"]],
-
-    ["Amount", ["amount","Amount","paidAmount","Paid Amount","packageAmount"]],
-
-    ["Payment ID", ["paymentId","Payment ID","transactionId","Transaction ID"]],
-
-    ["Payment Date", ["paymentDate","Payment Date","date","Date"]],
-
-    ["Package", ["package","Package","packageName","Package Name"]]
-
-  ];
-
-  let html = "";
-  let found = false;
-
-  paymentFields.forEach(item => {
-
-    const value = getField(student,item[1]);
-
-    if (value !== "") {
-
-      found = true;
-
-      html += `
-        <div class="profile-item" style="margin-bottom:10px">
-
-          <div class="profile-label">
-            ${escapeHTML(item[0])}
-          </div>
-
-          <div class="profile-value">
-            ${escapeHTML(value)}
-          </div>
-
-        </div>
-      `;
-
-    }
-
-  });
-
-  container.innerHTML = found ? html : `
-    <div class="empty-state">
-      Payment details are not available in the existing
-      login response.
-    </div>
-  `;
-
-}
-
-
-/* =========================================
-   COLLEGE PREDICTOR NAVIGATION
-========================================= */
-
-function openPredictor(type) {
-
-  const mobile =
-    localStorage.getItem("rn_dashboard_mobile") || "";
-
-  if (type === "PG") {
-
-    localStorage.setItem(
-      "rn_predictor_mobile",
-      mobile
-    );
-
-    localStorage.setItem(
-      "rn_predictor_student",
-      JSON.stringify(student)
-    );
-
-    window.location.href =
-      "pgpredictor.html?mobile=" + encodeURIComponent(mobile);
-
-    return;
-
-  }
-
-  if (type === "UG") {
-
-    showToast("UG Predictor will be available soon.");
-
-    return;
-
-  }
-
-  if (type === "SS") {
-
-    showToast("SS Predictor will be available soon.");
-
-    return;
-
+/* ==========================================================
+   HELPERS
+========================================================== */
+
+function setText(id,value){
+
+  const element = document.getElementById(id);
+
+  if(element){
+    element.textContent =
+      value === undefined || value === null || value === ""
+      ? "—"
+      : String(value);
   }
 
 }
 
 
-/* =========================================
-   NAVIGATION
-========================================= */
+function formatAmount(value){
 
-function openPage(pageName) {
-
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
-  });
-
-  const selectedPage =
-    document.getElementById("page-" + pageName);
-
-  if (selectedPage) {
-    selectedPage.classList.add("active");
+  if(value === undefined || value === null || value === ""){
+    return "—";
   }
 
-  document.querySelectorAll("[data-page]").forEach(button => {
+  const cleaned = String(value).replace(/[₹,\s]/g,"");
 
-    button.classList.toggle(
-      "active",
-      button.dataset.page === pageName
-    );
+  const number = Number(cleaned);
 
-  });
+  if(Number.isFinite(number)){
+    return "₹"+number.toLocaleString("en-IN");
+  }
 
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
-  });
+  return String(value);
 
 }
 
 
-document.querySelectorAll("[data-page]").forEach(button => {
+function escapeHtml(value){
 
-  button.addEventListener("click",function() {
-
-    openPage(this.dataset.page);
-
-  });
-
-});
-
-
-/* =========================================
-   LOGOUT
-========================================= */
-
-function logout() {
-
-  localStorage.removeItem("rn_predictor_student");
-  localStorage.removeItem("rn_predictor_mobile");
-
-  localStorage.removeItem("rn_dashboard_mobile");
-  localStorage.removeItem("rn_dashboard_student");
-
-  student = {};
-  choices = [];
-  documents = [];
-
-  document.getElementById("app").classList.add("hidden");
-  document.getElementById("loginScreen").classList.remove("hidden");
-
-  document.getElementById("loginForm").reset();
-
-  document.getElementById("loginError").textContent = "";
-
-  openPage("dashboard");
+  return String(value ?? "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
 
 }
 
 
-/* =========================================
-   TOAST
-========================================= */
+function toast(message){
 
-function showToast(message) {
+  const t = document.getElementById("toast");
 
-  const toast = document.getElementById("toast");
+  t.textContent = message;
+  t.style.display = "block";
 
-  toast.textContent = message;
-  toast.style.display = "block";
+  clearTimeout(window.__toastTimer);
 
-  setTimeout(() => {
-
-    toast.style.display = "none";
-
+  window.__toastTimer = setTimeout(()=>{
+    t.style.display = "none";
   },3000);
 
 }
 
 
-/* =========================================
-   HTML ESCAPE
-========================================= */
+/* ==========================================================
+   ENTER KEY LOGIN
+========================================================== */
 
-function escapeHTML(value) {
+document.addEventListener("DOMContentLoaded",()=>{
 
-  return String(value ?? "").replace(/[&<>"']/g, char => {
+  document.getElementById("loginPassword").addEventListener(
+    "keydown",event=>{
+      if(event.key === "Enter"){
+        login();
+      }
+    }
+  );
 
-    const map = {
-
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#039;"
-
-    };
-
-    return map[char];
-
-  });
-
-}
-
-
-/* =========================================
-   INITIALIZATION
-========================================= */
-
-window.addEventListener("DOMContentLoaded",function() {
-
-  // Start with login screen.
-  // No automatic login based only on localStorage.
+  document.getElementById("loginId").addEventListener(
+    "keydown",event=>{
+      if(event.key === "Enter"){
+        document.getElementById("loginPassword").focus();
+      }
+    }
+  );
 
 });
 
