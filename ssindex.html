@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Super Speciality Counselling | NEET SS & INI-SS | RN Counselling</title>
+
+<meta name="description" content="RN Super Speciality Counselling provides expert admission guidance for NEET SS and INI-SS. DM, MCh and DrNB admission guidance, college prediction and counselling support across India.">
+
+<meta name="keywords" content="NEET SS counselling, INI SS counselling, DM admission, MCh admission, DrNB admission, Super Speciality Counselling India, RN Counselling">
+
+<style>
+
+:root {
+    --primary: #0a58ca;
+    --secondary: #ff7a00;
+    --dark: #172b4d;
+    --light: #f4f8ff;
+    --white: #ffffff;
+    --text: #46546a;
+    --border: #e1e8f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.ss-page a {
+    text-decoration: none;
+}
+
+/* HEADER */
+
+.ss-header {
+    background: #ffffff;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.ss-nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.ss-logo img {
+    width: 145px;
+    height: auto;
+    display: block;
+}
+
+.ss-menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ss-menu a {
+    color: #26364d;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 15px;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.ss-menu a:hover {
+    color: var(--primary);
+    background: var(--light);
+}
+
+.ss-menu a.active {
+    color: var(--primary);
+    background: #edf4ff;
+}
+
+.ss-menu a.apply-btn {
+    background: var(--secondary);
+    color: white;
+    padding: 11px 20px;
+}
+
+.ss-menu a.apply-btn:hover {
+    background: #e86d00;
+}
+
+.ss-toggle {
+    display: none;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 9px 13px;
+    border-radius: 6px;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+/* COMMON */
+
+.ss-container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+.ss-section {
+    padding: 75px 0;
+}
+
+.ss-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.ss-heading span {
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.ss-heading h2 {
+    font-size: 32px;
+    color: var(--dark);
+    margin: 8px 0;
+}
+
+.ss-heading p {
+    color: var(--text);
+    max-width: 700px;
+    margin: auto;
+    font-size: 15px;
+}
+
+.ss-btn {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.ss-btn-primary {
+    background: var(--secondary);
+    color: white;
+}
+
+.ss-btn-primary:hover {
+    background: #e86d00;
+    transform: translateY(-2px);
+}
+
+.ss-btn-outline {
+    border: 1px solid white;
+    color: white;
+}
+
+.ss-btn-outline:hover {
+    background: white;
+    color: var(--primary);
+}
+
+/* HERO */
+
+.ss-hero {
+    background: linear-gradient(115deg, #073f99, #0a58ca 65%, #2878e5);
+    color: white;
+    padding: 85px 0 75px;
+    position: relative;
+    overflow: hidden;
+}
+
+.ss-hero:after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border: 50px solid rgba(255,255,255,0.06);
+    border-radius: 50%;
+    right: -100px;
+    top: -100px;
+}
+
+.ss-hero-content {
+    max-width: 850px;
+    position: relative;
+    z-index: 2;
+}
+
+.ss-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.ss-hero h1 {
+    font-size: 45px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    max-width: 800px;
+}
+
+.ss-hero h1 span {
+    color: #ff9b3d;
+}
+
+.ss-hero p {
+    font-size: 17px;
+    color: #e8f1ff;
+    max-width: 730px;
+    margin-bottom: 28px;
+}
+
+.ss-hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* QUICK INFO */
+
+.ss-highlights {
+    background: white;
+    padding: 28px 0;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.ss-highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+    text-align: center;
+}
+
+.ss-highlight {
+    border-right: 1px solid var(--border);
+    padding: 10px;
+}
+
+.ss-highlight:last-child {
+    border: none;
+}
+
+.ss-highlight strong {
+    display: block;
+    color: var(--primary);
+    font-size: 17px;
+}
+
+.ss-highlight small {
+    color: var(--text);
+    font-size: 12px;
+}
+
+/* INTRODUCTION */
+
+.ss-intro-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.ss-intro-text h2 {
+    font-size: 31px;
+    margin-bottom: 18px;
+}
+
+.ss-intro-text p {
+    color: var(--text);
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+.ss-intro-box {
+    background: var(--light);
+    padding: 30px;
+    border-radius: 15px;
+    border-left: 5px solid var(--secondary);
+}
+
+.ss-intro-box h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.ss-intro-box ul {
+    padding-left: 20px;
+    color: var(--text);
+}
+
+.ss-intro-box li {
+    margin-bottom: 10px;
+}
+
+/* COURSE CARDS */
+
+.ss-course-section {
+    background: var(--light);
+}
+
+.ss-course-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.ss-course-card {
+    background: white;
+    padding: 30px 25px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    transition: 0.3s;
+}
+
+.ss-course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(10,88,202,0.1);
+}
+
+.ss-course-icon {
+    width: 50px;
+    height: 50px;
+    background: #edf4ff;
+    color: var(--primary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
+.ss-course-card h3 {
+    color: var(--primary);
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.ss-course-card p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.ss-course-card small {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--secondary);
+    font-weight: 700;
+}
+
+/* EXAM CARDS */
+
+.ss-exam-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.ss-exam-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: white;
+}
+
+.ss-exam-title {
+    background: var(--primary);
+    padding: 25px;
+    color: white;
+}
+
+.ss-exam-title h3 {
+    font-size: 25px;
+}
+
+.ss-exam-title p {
+    color: #e0edff;
+    font-size: 13px;
+}
+
+.ss-exam-body {
+    padding: 25px;
+}
+
+.ss-exam-body p {
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.ss-detail {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.ss-detail strong {
+    color: var(--dark);
+}
+
+.ss-exam-body .ss-btn {
+    margin-top: 20px;
+}
+
+/* AUTHORITY */
+
+.ss-authority {
+    background: var(--light);
+}
+
+.ss-authority-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.ss-authority-card {
+    background: white;
+    padding: 30px;
+    border-radius: 13px;
+    border-top: 4px solid var(--secondary);
+}
+
+.ss-authority-card h3 {
+    color: var(--primary);
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.ss-authority-card p {
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.ss-authority-card ul {
+    padding-left: 20px;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.ss-authority-card li {
+    margin-bottom: 9px;
+}
+
+/* DATES */
+
+.ss-dates {
+    background: white;
+}
+
+.ss-date-note {
+    background: #fff5e9;
+    border-left: 4px solid var(--secondary);
+    padding: 15px 20px;
+    margin-bottom: 30px;
+    border-radius: 7px;
+    color: #75420e;
+    font-size: 13px;
+}
+
+.ss-date-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 35px;
+    background: white;
+    border: 1px solid var(--border);
+}
+
+.ss-date-table th {
+    background: var(--primary);
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.ss-date-table td {
+    padding: 14px 15px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text);
+}
+
+.ss-date-table tr:hover {
+    background: #f5f9ff;
+}
+
+.ss-date-label {
+    display: inline-block;
+    background: #fff0df;
+    color: #b75b00;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* ELIGIBILITY */
+
+.ss-eligibility {
+    background: var(--light);
+}
+
+.ss-eligibility-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.ss-eligibility-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    border: 1px solid var(--border);
+}
+
+.ss-eligibility-card h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.ss-eligibility-card p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* PROCESS */
+
+.ss-process-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+}
+
+.ss-process-card {
+    text-align: center;
+    padding: 25px 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.ss-process-number {
+    width: 42px;
+    height: 42px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    margin: auto auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.ss-process-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.ss-process-card p {
+    color: var(--text);
+    font-size: 13px;
+}
+
+/* WHY RN */
+
+.ss-why {
+    background: var(--light);
+}
+
+.ss-why-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.ss-why-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.ss-why-card h3 {
+    color: var(--primary);
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.ss-why-card p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* CTA */
+
+.ss-final-cta {
+    background: linear-gradient(110deg,#073f99,#0a58ca);
+    padding: 65px 20px;
+    text-align: center;
+    color: white;
+}
+
+.ss-final-cta h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.ss-final-cta p {
+    color: #e3edff;
+    margin-bottom: 25px;
+}
+
+/* FAQ */
+
+.ss-faq-list {
+    max-width: 850px;
+    margin: auto;
+}
+
+.ss-faq-item {
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.ss-faq-item summary {
+    padding: 17px 20px;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--dark);
+    font-size: 15px;
+    background: white;
+}
+
+.ss-faq-item p {
+    padding: 0 20px 18px;
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+.ss-footer {
+    background: #142b4b;
+    color: white;
+    padding: 50px 0 20px;
+}
+
+.ss-footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+.ss-footer h3 {
+    font-size: 18px;
+    margin-bottom: 17px;
+}
+
+.ss-footer p {
+    color: #c8d5e8;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.ss-footer a {
+    display: block;
+    color: #c8d5e8;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.ss-footer a:hover {
+    color: #ff9b3d;
+}
+
+.ss-footer-bottom {
+    border-top: 1px solid #344967;
+    padding-top: 20px;
+    text-align: center;
+    color: #c8d5e8;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+
+    .ss-toggle {
+        display: block;
+    }
+
+    .ss-menu {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px 20px;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    }
+
+    .ss-menu.show {
+        display: flex;
+    }
+
+    .ss-menu a {
+        text-align: center;
+    }
+
+    .ss-hero h1 {
+        font-size: 34px;
+    }
+
+    .ss-highlight-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .ss-intro-grid,
+    .ss-exam-grid,
+    .ss-authority-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ss-course-grid,
+    .ss-eligibility-grid,
+    .ss-why-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .ss-process-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .ss-footer-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:550px) {
+
+    .ss-hero {
+        padding: 60px 0;
+    }
+
+    .ss-hero h1 {
+        font-size: 30px;
+    }
+
+    .ss-hero p {
+        font-size: 15px;
+    }
+
+    .ss-heading h2 {
+        font-size: 25px;
+    }
+
+    .ss-course-grid,
+    .ss-eligibility-grid,
+    .ss-why-grid,
+    .ss-process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ss-footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ss-date-table {
+        min-width: 600px;
+    }
+
+    .ss-table-wrap {
+        overflow-x: auto;
+    }
+
+    .ss-highlight {
+        border-right: none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="ss-page">
+
+<!-- HEADER -->
+
+<header class="ss-header">
+
+<nav class="ss-nav">
+
+<a href="index.html" class="ss-logo">
+<img src="logo.png" alt="RN Counselling Logo">
+</a>
+
+<button class="ss-toggle" onclick="toggleSSMenu()">☰</button>
+
+<div class="ss-menu" id="ssMenu">
+
+<a href="index.html">Home</a>
+
+<a href="ssindex.html" class="active">Super Speciality</a>
+
+<a href="sspackages.html">Packages</a>
+
+<a href="ssapply.html" class="apply-btn">Apply Now</a>
+
+<a href="sspredictor.html">College Predictor</a>
+
+</div>
+
+</nav>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="ss-hero">
+
+<div class="ss-container">
+
+<div class="ss-hero-content">
+
+<div class="ss-badge">
+RN COUNSELLING | SUPER SPECIALITY DIVISION
+</div>
+
+<h1>
+Your Next Step Towards
+<span>Super Speciality</span>
+Medical Education
+</h1>
+
+<p>
+Take your medical career to the next level with expert guidance for NEET SS and INI-SS admissions. Explore DM, MCh and DrNB opportunities across India's leading medical institutions with data-driven college selection and strategic counselling support.
+</p>
+
+<div class="ss-hero-buttons">
+
+<a href="ssapply.html" class="ss-btn ss-btn-primary">
+Apply for Counselling →
+</a>
+
+<a href="sspackages.html" class="ss-btn ss-btn-outline">
+Explore Packages
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- QUICK INFORMATION -->
+
+<section class="ss-highlights">
+
+<div class="ss-container">
+
+<div class="ss-highlight-grid">
+
+<div class="ss-highlight">
+<strong>NEET SS</strong>
+<small>National Entrance Examination</small>
+</div>
+
+<div class="ss-highlight">
+<strong>INI-SS</strong>
+<small>Institute of National Importance</small>
+</div>
+
+<div class="ss-highlight">
+<strong>DM / MCh</strong>
+<small>Super Speciality Degrees</small>
+</div>
+
+<div class="ss-highlight">
+<strong>DrNB</strong>
+<small>National Board Qualification</small>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- INTRODUCTION -->
+
+<section class="ss-section">
+
+<div class="ss-container">
+
+<div class="ss-intro-grid">
+
+<div class="ss-intro-text">
+
+<h2>What is Super Speciality?</h2>
+
+<p>
+Super Speciality is an advanced level of medical education pursued after completing a postgraduate medical qualification such as MD, MS or an eligible DNB qualification.
+</p>
+
+<p>
+It allows doctors to gain advanced knowledge, clinical expertise and specialised training in a particular medical discipline. These programmes prepare doctors to manage complex medical conditions and provide specialised patient care.
+</p>
+
+<p>
+Admission to Super Speciality programmes in India is primarily through two entrance examination pathways: NEET SS and INI-SS.
+</p>
+
+<p>
+Candidates can pursue advanced qualifications such as DM, MCh and DrNB depending on their eligibility, speciality and the participating institution.
+</p>
+
+</div>
+
+
+<div class="ss-intro-box">
+
+<h3>Super Speciality Courses</h3>
+
+<ul>
+
+<li>DM – Doctorate of Medicine</li>
+
+<li>MCh – Master of Chirurgiae</li>
+
+<li>DrNB – Doctorate of National Board</li>
+
+</ul>
+
+<br>
+
+<h3>Admission Pathways</h3>
+
+<ul>
+
+<li>NEET SS – National level examination</li>
+
+<li>INI-SS – Entrance examination for INIs</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- COURSES -->
+
+<section class="ss-section ss-course-section">
+
+<div class="ss-container">
+
+<div class="ss-heading">
+
+<span>Advanced Medical Education</span>
+
+<h2>Courses Offered</h2>
+
+<p>
+Explore the major Super Speciality qualifications available after postgraduate medical education.
+</p>
+
+</div>
+
+
+<div class="ss-course-grid">
+
+<div class="ss-course-card">
+
+<div class="ss-course-icon">⚕</div>
+
+<h3>DM</h3>
+
+<p>
+Doctorate of Medicine is a super-speciality qualification focused on advanced medical and clinical specialisation.
+</p>
+
+<small>Medical Super Speciality</small>
+
+</div>
+
+
+<div class="ss-course-card">
+
+<div class="ss-course-icon">✚</div>
+
+<h3>MCh</h3>
+
+<p>
+Master of Chirurgiae is an advanced surgical qualification for doctors pursuing specialised surgical disciplines.
+</p>
+
+<small>Surgical Super Speciality</small>
+
+</div>
+
+
+<div class="ss-course-card">
+
+<div class="ss-course-icon">✧</div>
+
+<h3>DrNB</h3>
+
+<p>
+Doctorate of National Board is an advanced super-speciality qualification awarded through the National Board of Examinations in Medical Sciences.
+</p>
+
+<small>National Board Qualification</small>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- EXAMINATION PATHWAYS -->
+
+<section class="ss-section">
+
+<div class="ss-container">
+
+<div class="ss-heading">
+
+<span>Two Major Admission Pathways</span>
+
+<h2>NEET SS & INI-SS</h2>
+
+<p>
+Understand the difference between the two Super Speciality entrance examinations.
+</p>
+
+</div>
+
+
+<div class="ss-exam-grid">
+
+
+<!-- NEET SS -->
+
+<div class="ss-exam-card">
+
+<div class="ss-exam-title">
+
+<h3>NEET SS</h3>
+
+<p>National Eligibility cum Entrance Test – Super Speciality</p>
+
+</div>
+
+<div class="ss-exam-body">
+
+<p>
+NEET SS is a national-level entrance examination for admission to eligible DM, MCh and DrNB Super Speciality programmes in participating medical institutions across India.
+</p>
+
+<div class="ss-detail">
+<strong>Conducting Authority:</strong><br>
+National Board of Examinations in Medical Sciences (NBEMS)
+</div>
+
+<div class="ss-detail">
+<strong>Counselling Authority:</strong><br>
+Medical Counselling Committee (MCC), DGHS, MoHFW
+</div>
+
+<div class="ss-detail">
+<strong>Courses:</strong><br>
+DM / MCh / DrNB
+</div>
+
+<div class="ss-detail">
+<strong>Institutions:</strong><br>
+Participating Government, Private, Deemed and other eligible institutions covered under the NEET SS counselling process.
+</div>
+
+<a href="ssapply.html" class="ss-btn ss-btn-primary">
+Apply for NEET SS →
+</a>
+
+</div>
+
+</div>
+
+
+<!-- INI SS -->
+
+<div class="ss-exam-card">
+
+<div class="ss-exam-title">
+
+<h3>INI-SS</h3>
+
+<p>Institute of National Importance – Super Speciality</p>
+
+</div>
+
+<div class="ss-exam-body">
+
+<p>
+INI-SS is the entrance examination for admission to eligible DM and MCh programmes offered by participating Institutes of National Importance.
+</p>
+
+<div class="ss-detail">
+<strong>Conducting Authority:</strong><br>
+All India Institute of Medical Sciences (AIIMS), New Delhi
+</div>
+
+<div class="ss-detail">
+<strong>Counselling / Allocation Authority:</strong><br>
+AIIMS Examination Section through the online institute allocation process.
+</div>
+
+<div class="ss-detail">
+<strong>Courses:</strong><br>
+DM / MCh
+</div>
+
+<div class="ss-detail">
+<strong>Institutions:</strong><br>
+Participating Institutes of National Importance, including eligible AIIMS and other participating INIs.
+</div>
+
+<a href="ssapply.html" class="ss-btn ss-btn-primary">
+Apply for INI-SS →
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- AUTHORITIES -->
+
+<section class="ss-section ss-authority">
+
+<div class="ss-container">
+
+<div class="ss-heading">
+
+<span>Understand the Admission System</span>
+
+<h2>Examination & Counselling Authorities</h2>
+
+<p>
+Different authorities conduct the examinations and manage the admission process.
+</p>
+
+</div>
+
+
+<div class="ss-authority-grid">
+
+<div class="ss-authority-card">
+
+<h3>NEET SS Admission Process</h3>
+
+<p><strong>1. Examination:</strong> NBEMS</p>
+
+<p><strong>2. Result:</strong> NBEMS</p>
+
+<p><strong>3. Centralised Counselling:</strong> MCC</p>
+
+<ul>
+
+<li>Online registration</li>
+
+<li>Choice filling and locking</li>
+
+<li>Seat allotment</li>
+
+<li>Document verification and reporting</li>
+
+<li>Subsequent counselling rounds as notified</li>
+
+</ul>
+
+</div>
+
+
+<div class="ss-authority-card">
+
+<h3>INI-SS Admission Process</h3>
+
+<p><strong>1. Examination:</strong> AIIMS, New Delhi</p>
+
+<p><strong>2. Result:</strong> AIIMS</p>
+
+<p><strong>3. Institute Allocation:</strong> AIIMS online allocation process</p>
+
+<ul>
+
+<li>Stage I written examination</li>
+
+<li>Stage II departmental assessment, where applicable</li>
+
+<li>Merit list and eligibility</li>
+
+<li>Institute and speciality preference submission</li>
+
+<li>Online institute allocation and reporting</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- IMPORTANT DATES -->
+
+<section class="ss-section ss-dates">
+
+<div class="ss-container">
+
+<div class="ss-heading">
+
+<span>Admission Calendar</span>
+
+<h2>Important Dates & Schedule</h2>
+
+<p>
+Keep track of important Super Speciality examination and admission events.
+</p>
+
+</div>
+
+
+<div class="ss-date-note">
+
+<strong>Important:</strong> Dates below refer to the latest published 2026 / January 2027 cycle information available as of December 2026. They are not predictions for the next examination cycle. Future dates will be updated after official notifications.
+
+</div>
+
+
+<h3 style="color:#0a58ca;margin-bottom:15px;">
+NEET SS 2026
+</h3>
+
+<div class="ss-table-wrap">
+
+<table class="ss-date-table">
+
+<thead>
+
+<tr>
+<th>Event</th>
+<th>Schedule</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>Information Bulletin</td>
+<td>29 October 2026</td>
+<td>Announced</td>
+</tr>
+
+<tr>
+<td>Online Application</td>
+<td>29 October – 18 November 2026</td>
+<td>Completed</td>
+</tr>
+
+<tr>
+<td>Entrance Examination</td>
+<td>11–12 December 2026</td>
+<td>Scheduled</td>
+</tr>
+
+<tr>
+<td>Result Declaration</td>
+<td>By 12 January 2027</td>
+<td>Not yet declared</td>
+</tr>
+
+<tr>
+<td>Cut-off Date for Prior Qualification</td>
+<td>31 January 2027</td>
+<td>As notified</td>
+</tr>
+
+<tr>
+<td>MCC Counselling</td>
+<td>After result declaration</td>
+<td>Schedule awaited</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<h3 style="color:#0a58ca;margin:35px 0 15px;">
+INI-SS January 2027 Session
+</h3>
+
+<div class="ss-table-wrap">
+
+<table class="ss-date-table">
+
+<thead>
+
+<tr>
+<th>Event</th>
+<th>Schedule</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>Stage I Entrance Examination</td>
+<td>24 October 2026</td>
+<td>Completed</td>
+</tr>
+
+<tr>
+<td>Stage I Result</td>
+<td>31 October 2026</td>
+<td>Declared</td>
+</tr>
+
+<tr>
+<td>First Round Choice Filling</td>
+<td>11–15 December 2026</td>
+<td>As notified</td>
+</tr>
+
+<tr>
+<td>First Round Allocation</td>
+<td>23 December 2026</td>
+<td>Scheduled</td>
+</tr>
+
+<tr>
+<td>Acceptance & Reporting</td>
+<td>24–30 December 2026</td>
+<td>Scheduled</td>
+</tr>
+
+<tr>
+<td>Second Round Allocation</td>
+<td>12 January 2027</td>
+<td>Scheduled</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<p style="font-size:12px;color:#777;">
+All dates are subject to official notifications and subsequent revisions by the respective authorities.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- ELIGIBILITY -->
+
+<section class="ss-section ss-eligibility">
+
+<div class="ss-container">
+
+<div class="ss-heading">
+
+<span>Admission Requirements</span>
+
+<h2>Eligibility Overview</h2>
+
+<p>
+Candidates must fulfil the examination-specific eligibility requirements before applying.
+</p>
+
+</div>
+
+
+<div class="ss-eligibility-grid">
+
+<div class="ss-eligibility-card">
+
+<h3>NEET SS</h3>
+
+<p>
+Candidates must possess the required postgraduate medical qualification (MD/MS/DNB or eligible equivalent qualification) in the feeder speciality specified for the super-speciality course.
+</p>
+
+</div>
+
+
+<div class="ss-eligibility-card">
+
+<h3>INI-SS</h3>
+
+<p>
+Candidates must possess the prescribed postgraduate qualification and fulfil the institute-specific feeder speciality, registration and other eligibility conditions.
+</p>
+
+</div>
+
+
+<div class="ss-eligibility-card">
+
+<h3>Important Documents</h3>
+
+<p>
+Postgraduate degree or provisional certificate, medical registration, internship or experience documents wherever applicable, identity proof and other documents specified in the relevant prospectus.
+</p>
+
+</div>
+
+</div>
+
+<p style="text-align:center;margin-top:25px;color:#777;font-size:13px;">
+Eligibility, feeder qualifications, age conditions and experience requirements vary by course and institution. Always refer to the latest official information bulletin.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- COUNSELLING PROCESS -->
+
+<section class="ss-section">
+
+<div class="ss-container">
+
+<div class="ss-heading">
+
+<span>Your Admission Journey</span>
+
+<h2>Super Speciality Counselling Process</h2>
+
+<p>
+A structured approach to help candidates make informed admission decisions.
+</p>
+
+</div>
+
+
+<div class="ss-process-grid">
+
+<div class="ss-process-card">
+
+<div class="ss-process-number">1</div>
+
+<h3>Profile Analysis</h3>
+
+<p>Review your examination, rank, feeder speciality and eligibility.</p>
+
+</div>
+
+
+<div class="ss-process-card">
+
+<div class="ss-process-number">2</div>
+
+<h3>College Shortlisting</h3>
+
+<p>Identify suitable institutions and available specialities.</p>
+
+</div>
+
+
+<div class="ss-process-card">
+
+<div class="ss-process-number">3</div>
+
+<h3>Choice Filling</h3>
+
+<p>Prepare a strategic preference list based on your requirements.</p>
+
+</div>
+
+
+<div class="ss-process-card">
+
+<div class="ss-process-number">4</div>
+
+<h3>Seat Allotment</h3>
+
+<p>Analyse allotment results and plan your next counselling steps.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- WHY RN -->
+
+<section class="ss-section ss-why">
+
+<div class="ss-container">
+
+<div class="ss-heading">
+
+<span>RN Counselling</span>
+
+<h2>Why Choose RN Super Speciality?</h2>
+
+<p>
+Data, strategy and technology to simplify your medical admission journey.
+</p>
+
+</div>
+
+
+<div class="ss-why-grid">
+
+<div class="ss-why-card">
+
+<h3>Data-Driven Guidance</h3>
+
+<p>
+Use historical admission data, college information and cutoff analysis to make informed decisions.
+</p>
+
+</div>
+
+
+<div class="ss-why-card">
+
+<h3>NEET SS & INI-SS Support</h3>
+
+<p>
+Separate guidance pathways for both national Super Speciality admission examinations.
+</p>
+
+</div>
+
+
+<div class="ss-why-card">
+
+<h3>College Predictor</h3>
+
+<p>
+Explore possible college and speciality options based on available admission data.
+</p>
+
+</div>
+
+
+<div class="ss-why-card">
+
+<h3>Strategic Choice Filling</h3>
+
+<p>
+Understand college preferences, seat availability and previous admission trends.
+</p>
+
+</div>
+
+
+<div class="ss-why-card">
+
+<h3>Personalised Counselling</h3>
+
+<p>
+Guidance based on individual rank, eligibility, preferences and admission requirements.
+</p>
+
+</div>
+
+
+<div class="ss-why-card">
+
+<h3>Transparent Support</h3>
+
+<p>
+Clear information, structured processes and student-focused admission assistance.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FAQ -->
+
+<section class="ss-section">
+
+<div class="ss-container">
+
+<div class="ss-heading">
+
+<span>Need More Information?</span>
+
+<h2>Frequently Asked Questions</h2>
+
+</div>
+
+
+<div class="ss-faq-list">
+
+
+<details class="ss-faq-item">
+
+<summary>What is Super Speciality Medical Education?</summary>
+
+<p>
+Super Speciality is advanced medical education pursued after postgraduate medical qualifications. It allows doctors to specialise in advanced medical or surgical disciplines through courses such as DM, MCh and DrNB.
+</p>
+
+</details>
+
+
+<details class="ss-faq-item">
+
+<summary>What is the difference between NEET SS and INI-SS?</summary>
+
+<p>
+NEET SS is conducted by NBEMS for eligible DM, MCh and DrNB admissions. INI-SS is conducted by AIIMS, New Delhi for admission to eligible DM and MCh programmes at participating Institutes of National Importance.
+</p>
+
+</details>
+
+
+<details class="ss-faq-item">
+
+<summary>Who conducts NEET SS counselling?</summary>
+
+<p>
+The Medical Counselling Committee (MCC), under DGHS, conducts the centralised Super Speciality counselling process for the seats covered under its authority.
+</p>
+
+</details>
+
+
+<details class="ss-faq-item">
+
+<summary>Does MCC conduct INI-SS counselling?</summary>
+
+<p>
+No. INI institutes follow their separate admission and institute allocation process through AIIMS and the respective participating institutes.
+</p>
+
+</details>
+
+
+<details class="ss-faq-item">
+
+<summary>Can I apply for both NEET SS and INI-SS?</summary>
+
+<p>
+Candidates may apply for both examinations if they independently fulfil the eligibility requirements and application conditions of each examination.
+</p>
+
+</details>
+
+
+<details class="ss-faq-item">
+
+<summary>What courses are available through NEET SS?</summary>
+
+<p>
+NEET SS provides admission opportunities to eligible DM, MCh and DrNB Super Speciality programmes, subject to the applicable counselling and admission rules.
+</p>
+
+</details>
+
+
+<details class="ss-faq-item">
+
+<summary>Does RN provide college prediction and counselling support?</summary>
+
+<p>
+Yes. RN Super Speciality provides college prediction, admission data analysis, college shortlisting and counselling guidance for eligible NEET SS and INI-SS candidates.
+</p>
+
+</details>
+
+
+<details class="ss-faq-item">
+
+<summary>When does Super Speciality counselling begin?</summary>
+
+<p>
+NEET SS counselling generally begins after the examination result and the release of the MCC counselling schedule. INI-SS institute allocation follows the schedule published by AIIMS. Exact dates vary by session.
+</p>
+
+</details>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+
+<section class="ss-final-cta">
+
+<div class="ss-container">
+
+<h2>Your Super Speciality Journey Starts Here</h2>
+
+<p>
+Make informed decisions with data-driven college prediction and expert counselling guidance.
+</p>
+
+<a href="ssapply.html" class="ss-btn ss-btn-primary">
+Apply Now →
+</a>
+
+<a href="sspredictor.html" class="ss-btn ss-btn-outline" style="margin-left:10px;">
+Explore College Predictor
+</a>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="ss-footer">
+
+<div class="ss-container">
+
+<div class="ss-footer-grid">
+
+
+<div>
+
+<h3>RN COUNSELLING</h3>
+
+<p>
+Your Dream · Our Priority
+</p>
+
+<p>
+Your trusted partner for medical admission guidance, college prediction and strategic counselling.
+</p>
+
+</div>
+
+
+<div>
+
+<h3>Quick Links</h3>
+
+<a href="index.html">Home</a>
+
+<a href="ssindex.html">Super Speciality</a>
+
+<a href="sspackages.html">Packages</a>
+
+<a href="ssapply.html">Apply Now</a>
+
+<a href="sspredictor.html">College Predictor</a>
+
+</div>
+
+
+<div>
+
+<h3>Examinations</h3>
+
+<a href="https://natboard.edu.in/" target="_blank">NEET SS – NBEMS</a>
+
+<a href="https://www.aiimsexams.ac.in/" target="_blank">INI-SS – AIIMS</a>
+
+<a href="https://mcc.nic.in/super-speciality-counselling/" target="_blank">MCC SS Counselling</a>
+
+</div>
+
+
+<div>
+
+<h3>Contact Us</h3>
+
+<p>RN Counselling</p>
+
+<p>WhatsApp: +91 9763077764</p>
+
+<p>Email: rnenterprises77764@gmail.com</p>
+
+<a href="https://wa.me/919763077764" target="_blank">
+WhatsApp Us →
+</a>
+
+<a href="https://rnent.in/" target="_blank">
+Official Website →
+</a>
+
+</div>
+
+
+</div>
+
+
+<div class="ss-footer-bottom">
+
+© 2026 RN Counselling. All Rights Reserved.
+
+<br>
+
+Your Dream · Our Priority
+
+</div>
+
+</div>
+
+</footer>
+
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function toggleSSMenu() {
+
+    document.getElementById("ssMenu").classList.toggle("show");
+
+}
+
+</script>
+
+</body>
+</html>
