@@ -801,4 +801,719 @@ placeholder="Any specific requirements or questions?"></textarea></div><div clas
 Previous
 </button></div><div class="status-message" id="statusMessage"></div><button type="button" class="btn-payment" id="paymentButton">
 Submit Application &amp; Proceed to Payment
-</button></section></form><!-- SUCCESS MESSAGE --><div class="success-message" id="successMessage"><div class="success-icon">✓</di
+</button></section></form><!-- SUCCESS MESSAGE --><div class="success-message" id="successMessage"><div class="success-icon">✓</div>
+
+<h2>Application Submitted Successfully!</h2>
+
+<p>Thank you for applying. Our representative will contact you shortly.</p>
+
+</div>
+
+</div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-content">
+
+<div class="footer-section">
+
+<h3>RN Counselling</h3>
+
+<p>Your trusted partner for medical admission guidance since 2015.</p>
+
+<p>Helping 500+ students achieve their dreams.</p>
+
+</div>
+
+<div class="footer-section">
+
+<h3>Quick Links</h3>
+
+<a href="ss.html">Home</a>
+
+<a href="sspackages.html">Packages</a>
+
+<a href="pg.html">PG Counselling</a>
+
+<a href="index.html">NEET UG</a>
+
+</div>
+
+<div class="footer-section">
+
+<h3>Contact Information</h3>
+
+<p>Phone: +91 97630 77764</p>
+
+<p>Email: info@rncounselling.com</p>
+
+<div class="social-buttons">
+
+<a href="tel:+919763077764" class="social-btn">Call</a>
+
+<a href="https://wa.me/919763077764" class="social-btn">WhatsApp</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="copyright">
+
+<p>&copy; 2026 RN Counselling. All rights reserved.</p>
+
+</div>
+
+</footer>
+
+<script>
+
+/* ==========================================
+   RN SUPER SPECIALITY CONFIGURATION
+========================================== */
+
+const CONFIG = {
+
+APPS_SCRIPT_URL: "YOUR_APPS_SCRIPT_WEB_APP_URL",
+
+PAYMENT_URLS: {
+
+BASIC: "YOUR_BASIC_PAYMENT_URL",
+
+PREMIUM: "YOUR_PREMIUM_PAYMENT_URL"
+
+}
+
+};
+
+
+/* ==========================================
+   BASIC VARIABLES
+========================================== */
+
+let currentStep = 1;
+let isSubmitting = false;
+
+const $ = id => document.getElementById(id);
+
+const money = amount =>
+'₹' + Number(amount).toLocaleString('en-IN');
+
+
+/* ==========================================
+   STEP NAVIGATION
+========================================== */
+
+function showStep(step){
+
+if(step < 1 || step > 5) return;
+
+document.querySelectorAll('.form-section').forEach(section => {
+
+section.classList.remove('active');
+
+});
+
+const targetSection = document.querySelector(
+'.form-section[data-section="' + step + '"]'
+);
+
+if(!targetSection){
+
+console.error('Form section not found:',step);
+
+return;
+
+}
+
+targetSection.classList.add('active');
+
+
+document.querySelectorAll('.step').forEach(item => {
+
+const number = Number(item.dataset.step);
+
+item.classList.remove('active','completed');
+
+if(number === step){
+
+item.classList.add('active');
+
+}
+
+else if(number < step){
+
+item.classList.add('completed');
+
+}
+
+});
+
+
+currentStep = step;
+
+window.scrollTo({
+
+top:0,
+
+behavior:'smooth'
+
+});
+
+}
+
+
+/* ==========================================
+   VALIDATION
+========================================== */
+
+function validateStep(step){
+
+const checks = {
+
+1:['counsellingType'],
+
+2:['fullName','email','mobile','state'],
+
+3:['preferredCourse','category'],
+
+4:['package']
+
+};
+
+const messages = {
+
+counsellingType:'Please select your counselling type.',
+
+fullName:'Please enter your full name.',
+
+email:'Please enter a valid email address.',
+
+mobile:'Please enter a valid 10-digit mobile number.',
+
+state:'Please select your state.',
+
+preferredCourse:'Please select your preferred course.',
+
+category:'Please select your category.',
+
+package:'Please select a package.'
+
+};
+
+let valid = true;
+
+const fields = checks[step] || [];
+
+
+fields.forEach(id => {
+
+let fieldValid = true;
+
+let field = null;
+
+let error = $(id + 'Error');
+
+
+if(id === 'package'){
+
+field = document.querySelector(
+'input[name="package"]:checked'
+);
+
+fieldValid = !!field;
+
+}
+
+else{
+
+field = $(id);
+
+if(!field){
+
+console.error('Missing field:',id);
+
+valid = false;
+
+return;
+
+}
+
+if(id === 'mobile'){
+
+fieldValid = /^[0-9]{10}$/.test(
+field.value.trim()
+);
+
+}
+
+else if(id === 'email'){
+
+fieldValid =
+field.value.trim() !== '' &&
+field.checkValidity();
+
+}
+
+else{
+
+fieldValid =
+field.value.trim() !== '' &&
+field.checkValidity();
+
+}
+
+}
+
+
+if(error){
+
+error.textContent = messages[id];
+
+error.classList.toggle('show',!fieldValid);
+
+}
+
+if(field && field.type !== 'radio'){
+
+field.classList.toggle('error',!fieldValid);
+
+}
+
+if(!fieldValid){
+
+valid = false;
+
+}
+
+});
+
+
+return valid;
+
+}
+
+
+/* ==========================================
+   NEXT BUTTONS
+========================================== */
+
+function nextStep(step){
+
+if(currentStep !== step){
+
+return;
+
+}
+
+if(!validateStep(step)){
+
+return;
+
+}
+
+if(step === 4){
+
+updateConfirmation();
+
+}
+
+showStep(step + 1);
+
+}
+
+
+/* ==========================================
+   PREVIOUS BUTTONS
+========================================== */
+
+function prevStep(step){
+
+if(currentStep !== step){
+
+return;
+
+}
+
+showStep(step - 1);
+
+}
+
+
+/* ==========================================
+   PACKAGE SELECTION
+========================================== */
+
+document.querySelectorAll('input[name="package"]').forEach(radio => {
+
+radio.addEventListener('change',function(){
+
+document.querySelectorAll('.package-card').forEach(card => {
+
+card.classList.remove('selected');
+
+});
+
+this.closest('.package-card').classList.add('selected');
+
+$('packageError').classList.remove('show');
+
+updatePriceSummary();
+
+});
+
+});
+
+
+function updatePriceSummary(){
+
+const selected = document.querySelector(
+'input[name="package"]:checked'
+);
+
+if(!selected){
+
+$('originalPrice').textContent = 'TBD';
+
+$('finalAmount').textContent = 'TBD';
+
+return;
+
+}
+
+const price = Number(selected.value.split('|')[1]);
+
+$('originalPrice').textContent = money(price);
+
+$('finalAmount').textContent = money(price);
+
+}
+
+
+/* ==========================================
+   CONFIRMATION DETAILS
+========================================== */
+
+function updateConfirmation(){
+
+const selected = document.querySelector(
+'input[name="package"]:checked'
+);
+
+if(!selected) return;
+
+const parts = selected.value.split('|');
+
+$('confirmCounselling').textContent =
+$('counsellingType').value;
+
+$('confirmCourse').textContent =
+$('preferredCourse').value;
+
+$('confirmPackage').textContent =
+parts[0];
+
+$('confirmAmount').textContent =
+money(parts[1]);
+
+}
+
+
+/* ==========================================
+   APPLICATION ID
+========================================== */
+
+function generateApplicationId(){
+
+const date = new Date();
+
+const datePart =
+date.getFullYear().toString() +
+String(date.getMonth()+1).padStart(2,'0') +
+String(date.getDate()).padStart(2,'0');
+
+const randomPart =
+Math.floor(10000 + Math.random()*90000);
+
+return 'RNSS' + datePart + randomPart;
+
+}
+
+
+/* ==========================================
+   STATUS MESSAGE
+========================================== */
+
+function showStatus(message,type){
+
+const box = $('statusMessage');
+
+box.textContent = message;
+
+box.className = 'status-message show ' + type;
+
+}
+
+
+/* ==========================================
+   FORM SUBMISSION
+========================================== */
+
+async function proceedToPayment(){
+
+if(isSubmitting) return;
+
+
+/* Validate all required steps */
+
+for(let step = 1; step <= 4; step++){
+
+if(!validateStep(step)){
+
+showStep(step);
+
+showStatus(
+'Please complete all required information before submitting.',
+'error'
+);
+
+return;
+
+}
+
+}
+
+
+/* Package */
+
+const selected = document.querySelector(
+'input[name="package"]:checked'
+);
+
+if(!selected) return;
+
+const parts = selected.value.split('|');
+
+const packageName = parts[0];
+
+const amount = Number(parts[1]);
+
+
+/* Payment URL */
+
+const paymentURL = packageName === 'Basic'
+? CONFIG.PAYMENT_URLS.BASIC
+: CONFIG.PAYMENT_URLS.PREMIUM;
+
+
+/* Configuration check */
+
+if(
+!CONFIG.APPS_SCRIPT_URL ||
+CONFIG.APPS_SCRIPT_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL'
+){
+
+showStatus(
+'Application system is not configured. Please contact RN Counselling.',
+'error'
+);
+
+return;
+
+}
+
+if(
+!paymentURL ||
+paymentURL.startsWith('YOUR_')
+){
+
+showStatus(
+'Payment link is not configured. Please contact RN Counselling.',
+'error'
+);
+
+return;
+
+}
+
+
+/* Prevent duplicate submission */
+
+isSubmitting = true;
+
+const button = $('paymentButton');
+
+button.disabled = true;
+
+button.textContent = 'Submitting Application...';
+
+
+/* Application data */
+
+const applicationData = {
+
+applicationId:generateApplicationId(),
+
+timestamp:new Date().toISOString(),
+
+counsellingType:$('counsellingType').value,
+
+fullName:$('fullName').value.trim(),
+
+email:$('email').value.trim(),
+
+mobile:$('mobile').value.trim(),
+
+state:$('state').value,
+
+preferredCourse:$('preferredCourse').value,
+
+neetRank:$('neetRank').value,
+
+neetScore:$('neetScore').value,
+
+category:$('category').value,
+
+packageName:packageName,
+
+packageAmount:amount,
+
+paymentStatus:'Pending',
+
+additionalInfo:$('additionalInfo').value.trim()
+
+};
+
+
+/* Submit to Google Sheets */
+
+try{
+
+const formData = new URLSearchParams();
+
+Object.entries(applicationData).forEach(([key,value])=>{
+
+formData.append(key,String(value));
+
+});
+
+
+showStatus(
+'Saving your application. Please wait...',
+'success'
+);
+
+
+/*
+IMPORTANT:
+no-cors allows sending data to Apps Script
+without a browser CORS preflight.
+
+However, the browser cannot read the response.
+A successful fetch does not prove that the
+Google Sheet has saved the record.
+*/
+
+await fetch(CONFIG.APPS_SCRIPT_URL,{
+
+method:'POST',
+
+mode:'no-cors',
+
+body:formData
+
+});
+
+
+/* Keep a local copy */
+
+sessionStorage.setItem(
+'rn_ss_last_application',
+JSON.stringify(applicationData)
+);
+
+
+showStatus(
+'Application submitted. Redirecting to payment...',
+'success'
+);
+
+
+/* Redirect to selected payment link */
+
+setTimeout(()=>{
+
+window.location.assign(paymentURL);
+
+},1200);
+
+
+}catch(error){
+
+console.error('Application submission error:',error);
+
+isSubmitting = false;
+
+button.disabled = false;
+
+button.textContent =
+'Submit Application & Proceed to Payment';
+
+showStatus(
+'Unable to submit your application. Please check your internet connection and try again.',
+'error'
+);
+
+}
+
+}
+
+
+/* ==========================================
+   BUTTON EVENT LISTENERS
+========================================== */
+
+/*
+Using addEventListener instead of inline onclick
+keeps navigation logic in one place.
+*/
+
+$('next1').addEventListener('click',()=>nextStep(1));
+
+$('next2').addEventListener('click',()=>nextStep(2));
+
+$('next3').addEventListener('click',()=>nextStep(3));
+
+$('next4').addEventListener('click',()=>nextStep(4));
+
+
+$('prev2').addEventListener('click',()=>prevStep(2));
+
+$('prev3').addEventListener('click',()=>prevStep(3));
+
+$('prev4').addEventListener('click',()=>prevStep(4));
+
+$('prev5').addEventListener('click',()=>prevStep(5));
+
+
+$('paymentButton').addEventListener(
+'click',
+proceedToPayment
+);
+
+
+/* ==========================================
+   INITIALIZE FORM
+========================================== */
+
+showStep(1);
+
+</script>
+
+</body>
+</html
