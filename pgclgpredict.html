@@ -13,6 +13,17 @@ header{background:#0a58ca;color:white;padding:1rem 0;position:relative;width:100
 .logo-section{display:flex;align-items:center;gap:12px;}
 .logo-section img{height:50px;width:auto;}
 .brand-name{font-size:1.35rem;font-weight:bold;}
+.header-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.nav-btn{display:inline-block;padding:9px 14px;border-radius:6px;background:#fff;color:#0a58ca;text-decoration:none;font-weight:700;font-size:.9rem;}
+.nav-btn.whatsapp{background:#25D366;color:#fff;}
+.site-footer{background:#092f6b;color:#fff;margin-top:45px;padding:30px 20px;}
+.footer-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px;}
+.site-footer h3,.site-footer h4{margin-bottom:10px;color:#fff;}
+.site-footer p,.site-footer li{font-size:.9rem;color:#e4ecf8;margin-bottom:6px;}
+.site-footer ul{list-style:none;}
+.site-footer a{color:#fff;text-decoration:none;}
+.footer-bottom{max-width:1100px;margin:20px auto 0;padding-top:15px;border-top:1px solid rgba(255,255,255,.2);font-size:.82rem;color:#dce6f5;text-align:center;}
+@media(max-width:650px){.header-container{align-items:flex-start;flex-direction:column;gap:12px}.header-actions{width:100%}.nav-btn{font-size:.8rem;padding:8px 10px}.footer-inner{grid-template-columns:1fr;}}
 main{max-width:850px;margin:45px auto;padding:0 20px;}
 .form-container{background:white;border-radius:12px;padding:35px;box-shadow:0 4px 12px rgba(0,0,0,.08);}
 h1{color:#0a58ca;font-size:2rem;margin-bottom:5px;}
@@ -66,13 +77,27 @@ input:focus,select:focus{outline:none;border-color:#0a58ca;box-shadow:0 0 0 2px 
 <img src="rn-counselling-logo-transparent.png.png" alt="RN Counselling">
 <div class="brand-name">RN Counselling</div>
 </div>
+<div class="header-actions">
+<a class="nav-btn" href="index.html">Home</a>
+<a class="nav-btn" href="pg.html">Full PG Counselling</a>
+<a class="nav-btn whatsapp" href="https://wa.me/9763077764" target="_blank" rel="noopener">WhatsApp</a>
+</div>
 </div>
 </header>
 <main>
 <div id="formSection" class="form-container">
-<h1>NEET PG & MDS College Predictor</h1>
-<div class="subtitle">Get your personalized list of colleges based on your Rank, Category, Dream Branch & State.</div>
+<h1>PG College Predictor</h1>
+<div class="subtitle">Get your personalized college options for MD-MS, NEET-MDS and INI-CET (AIIMS) based on your rank, category, dream branch and state.</div>
 <div class="form-grid">
+<div class="form-group full">
+<label>Exam / Counselling Type <span class="required">*</span></label>
+<select id="courseType" onchange="updateBranchOptions()">
+<option value="">Select Exam / Counselling Type</option>
+<option value="MD-MS">MD-MS (NEET PG)</option>
+<option value="MDS">MDS (NEET-MDS)</option>
+<option value="INI-CET">INI-CET (AIIMS)</option>
+</select>
+</div>
 <div class="form-group">
 <label>Name <span class="required">*</span></label>
 <input type="text" id="name" placeholder="Enter your full name">
@@ -122,7 +147,7 @@ input:focus,select:focus{outline:none;border-color:#0a58ca;box-shadow:0 0 0 2px 
 <label>Dream Branch <span class="required">*</span></label>
 <select id="dreamBranch">
 <option value="">Select your Dream Branch</option>
-<optgroup label="NEET PG - MD">
+<optgroup label="MD-MS - MD Courses" data-course-types="MD-MS,INI-CET">
 <option>MD (GENERAL MEDICINE)</option>
 <option>MD (PAEDIATRICS)</option>
 <option>MD (DERMATOLOGY)</option>
@@ -144,14 +169,14 @@ input:focus,select:focus{outline:none;border-color:#0a58ca;box-shadow:0 0 0 2px 
 <option>MD Physiology</option>
 <option>MD Biochemistry</option>
 </optgroup>
-<optgroup label="NEET PG - MS">
+<optgroup label="MD-MS - MS Courses" data-course-types="MD-MS,INI-CET">
 <option>MS General Surgery</option>
 <option>MS Orthopaedics</option>
 <option>MS E.N.T.</option>
 <option>MS (OPHTHALMOLOGY)</option>
 <option>MS (Obstetrics & Gynaecology)</option>
 </optgroup>
-<optgroup label="DNB Quota">
+<optgroup label="DNB Courses" data-course-types="MD-MS">
 <option>(NBEMS) ANAESTHESIOLOGY</option>
 <option>(NBEMS) Cardio Vascular and Thoracic (6 Years)</option>
 <option>(NBEMS) Emergency Medicine</option>
@@ -164,17 +189,28 @@ input:focus,select:focus{outline:none;border-color:#0a58ca;box-shadow:0 0 0 2px 
 <option>(NBEMS) Paediatric Surgery (Direct 6 Years Course)</option>
 <option>(NBEMS) Plastic and Reconstructive Surgery (Direct 6 Years Course)</option>
 <option>(NBEMS) PSYCHIATRY</option>
-<option>(NBEMS) (NBEMS) RADIATION ONCOLOGY</option>
+<option>(NBEMS) RADIATION ONCOLOGY</option>
 <option>(NBEMS) RADIO-DIAGNOSIS</option>
+</optgroup>
+<optgroup label="MDS Courses - NEET-MDS" data-course-types="MDS,INI-CET">
+<option>MDS Conservative Dentistry and Endodontics</option>
+<option>MDS Oral and Maxillofacial Surgery</option>
+<option>MDS Orthodontics and Dentofacial Orthopedics</option>
+<option>MDS Prosthodontics and Crown and Bridge</option>
+<option>MDS Periodontology</option>
+<option>MDS Oral Medicine and Radiology</option>
+<option>MDS Paedodontics and Preventive Dentistry</option>
+<option>MDS Oral Pathology and Microbiology</option>
+<option>MDS Public Health Dentistry</option>
 </optgroup>
 </select>
 </div>
 </div>
 <div class="price-box">
-<div class="price">₹499</div>
-<div class="price-text">Personalized college predictions based on last 5 year historical cutoff data & our expert strategy.</div>
+<div class="price">₹199</div>
+<div class="price-text">Personalized college predictions based on historical cutoff data and RN Counselling strategy.</div>
 </div>
-<button class="pay-btn" id="payButton" onclick="startPayment()">PAY ₹499 & GET COLLEGE PREDICTION</button>
+<button class="pay-btn" id="payButton" onclick="startPayment()">PAY ₹199 & GET COLLEGE PREDICTION</button>
 <div id="message" class="message"></div>
 </div>
 
@@ -192,6 +228,36 @@ input:focus,select:focus{outline:none;border-color:#0a58ca;box-shadow:0 0 0 2px 
 </div>
 </main>
 
+<footer class="site-footer">
+<div class="footer-inner">
+<div>
+<h3>RN Counselling</h3>
+<p>Medical admission guidance and counselling support for students seeking admission through UG, PG and Super Speciality pathways.</p>
+<p><b>Since 2015 | 10+ years of guidance experience</b></p>
+</div>
+<div>
+<h4>Our Counselling Services</h4>
+<ul>
+<li>NEET UG: MBBS, BDS & AYUSH</li>
+<li>NEET PG: MD-MS & DNB</li>
+<li>NEET-MDS: MDS admissions</li>
+<li>INI-CET: AIIMS and participating institutes</li>
+<li>NEET-SS & INI-SS guidance</li>
+<li>College shortlisting and choice filling</li>
+<li>All India and State counselling support</li>
+</ul>
+</div>
+<div>
+<h4>Contact RN Counselling</h4>
+<p>Website: <a href="https://rnent.in" target="_blank" rel="noopener">rnent.in</a></p>
+<p>WhatsApp: <a href="https://wa.me/9763077764" target="_blank" rel="noopener">9763077764</a></p>
+<p>Instagram: <a href="https://www.instagram.com/pgmed_admission/" target="_blank" rel="noopener">@pgmed_admission</a></p>
+<p>Email: <a href="mailto:info@rnent.in">info@rnent.in</a></p>
+</div>
+</div>
+<div class="footer-bottom">© RN Counselling. All rights reserved. | Admission guidance is subject to official counselling rules and seat availability.</div>
+</footer>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbySckkIhNolWqhDbErNZfAq6GSOWtIClfLssq_F0Js8aC20t-jHEbIKM4xOBB9EHKj_/exec";
@@ -205,7 +271,20 @@ const CONTACT_EMAIL = "info@rnent.in";
 let currentApplication = null;
 let currentPredictions = [];
 
+function updateBranchOptions(){
+  const selectedType = document.getElementById("courseType").value;
+  const branchSelect = document.getElementById("dreamBranch");
+  const groups = branchSelect.querySelectorAll("optgroup[data-course-types]");
+  branchSelect.value = "";
+  groups.forEach(function(group){
+    const allowed = (group.getAttribute("data-course-types") || "").split(",");
+    group.hidden = !!selectedType && !allowed.includes(selectedType);
+  });
+  branchSelect.disabled = !selectedType;
+}
+
 async function startPayment(){
+  const courseType = document.getElementById("courseType").value;
   const name = document.getElementById("name").value.trim();
   const mobile = document.getElementById("mobile").value.trim();
   const email = document.getElementById("email").value.trim();
@@ -214,6 +293,7 @@ async function startPayment(){
   const dreamBranch = document.getElementById("dreamBranch").value;
   const state = document.getElementById("state").value;
 
+  if(!courseType){ showMessage("Please select the exam / counselling type.", "error"); return; }
   if(!name){ showMessage("Please enter your name.", "error"); return; }
   if(!/^[0-9]{10}$/.test(mobile)){ showMessage("Please enter a valid 10 digit mobile number.", "error"); return; }
   if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showMessage("Please enter a valid email address.", "error"); return; }
@@ -230,12 +310,12 @@ async function startPayment(){
     const response = await fetch(APPS_SCRIPT_URL, {
       method:"POST",
       headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({action:"saveApplication", name, mobile, email, rank, category, dreamBranch, state})
+      body:JSON.stringify({action:"saveApplication", courseType, type:courseType, name, mobile, email, rank, category, dreamBranch, state})
     });
     const result = await response.json();
     if(!result.success){ throw new Error(result.message || "Unable to save application."); }
 
-    currentApplication = { applicationId: result.applicationId, name, mobile, email, rank, category, dreamBranch, state };
+    currentApplication = { applicationId: result.applicationId, courseType, name, mobile, email, rank, category, dreamBranch, state };
     localStorage.setItem("rn_pg_predictor_application", JSON.stringify(currentApplication));
 
     const separator = RAZORPAY_PAYMENT_LINK.includes("?") ? "&" : "?";
@@ -246,12 +326,15 @@ async function startPayment(){
   }catch(error){
     console.error(error);
     button.disabled = false;
-    button.innerText = "PAY ₹499 & GET COLLEGE PREDICTION";
+    button.innerText = "PAY ₹199 & GET COLLEGE PREDICTION";
     showMessage(error.message || "Something went wrong. Please try again.", "error");
   }
 }
 
-window.addEventListener("load", function(){ handlePaymentReturn(); });
+window.addEventListener("load", function(){
+  document.getElementById("dreamBranch").disabled = true;
+  handlePaymentReturn();
+});
 
 async function handlePaymentReturn(){
   const params = new URLSearchParams(window.location.search);
@@ -278,7 +361,7 @@ async function handlePaymentReturn(){
     const response = await fetch(APPS_SCRIPT_URL, {
       method:"POST",
       headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({action:"predict", applicationId: currentApplication.applicationId, rank: currentApplication.rank, category: currentApplication.category, dreamBranch: currentApplication.dreamBranch, state: currentApplication.state})
+      body:JSON.stringify({action:"predict", applicationId: currentApplication.applicationId, courseType: currentApplication.courseType, type: currentApplication.courseType, rank: currentApplication.rank, category: currentApplication.category, dreamBranch: currentApplication.dreamBranch, state: currentApplication.state})
     });
     const result = await response.json();
     if(!result.success){ throw new Error(result.message || "Prediction could not be generated."); }
@@ -427,7 +510,7 @@ async function downloadPDF(){
   }
 
   function money(){
-    return "Rs. 499";
+    return "Rs. 199";
   }
 
   function setText(color){
@@ -831,7 +914,7 @@ async function downloadPDF(){
   setText([220,230,244]);
 
   doc.text(
-    "Personalized admission strategy for NEET PG & MDS",
+    "Personalized admission strategy for MD-MS, NEET-MDS & INI-CET",
     17,
     78
   );
@@ -879,6 +962,7 @@ async function downloadPDF(){
 
   const profile = [
     ["CANDIDATE", safe(s.name)],
+    ["EXAM TYPE", safe(s.courseType)],
     ["NEET RANK", safe(s.rank)],
     ["CATEGORY", safe(s.category)],
     ["STATE", safe(s.state)],
