@@ -1,0 +1,962 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RN Counselling | Super Speciality Predictor</title>
+
+<style>
+:root{--navy:#06245f;--navy2:#0b347d;--blue:#1456c4;--blue2:#2563d8;--light-blue:#eef5ff;--text:#17233c;--muted:#6d788c;--border:#e3e9f2;--bg:#f4f7fb;--white:#fff;--green:#18a957;--green-bg:#eaf9f0;--orange:#f39a18;--orange-bg:#fff6e6;--red:#e34b4b;--shadow:0 7px 25px rgba(23,48,93,.08);--radius:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);background:var(--bg)}
+button,input{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+.topbar{height:66px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:50}
+.brand{display:flex;align-items:center;gap:10px;min-width:220px}
+.brand-logo,.avatar{border-radius:50%;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:900}
+.brand-logo{width:42px;height:42px;font-size:16px}
+.brand-title{font-weight:900;font-size:18px;line-height:1.1}
+.brand-sub{font-size:10px;opacity:.75;margin-top:3px}
+.top-contact{font-size:12px;opacity:.95;text-align:center;line-height:1.5}
+.top-user{display:flex;align-items:center;gap:10px}
+.avatar{width:38px;height:38px}
+.user-name{font-size:12px;font-weight:800}
+.hamburger{display:none;border:0;background:transparent;color:#fff;font-size:24px}
+
+.layout{display:flex;min-height:calc(100vh - 66px)}
+.sidebar{width:255px;background:var(--navy);color:#fff;flex-shrink:0;padding:18px 10px;display:flex;flex-direction:column;position:sticky;top:66px;height:calc(100vh - 66px)}
+.side-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;opacity:.5;padding:8px 14px}
+.nav-item{border:0;background:transparent;color:#dce7ff;width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:8px;text-align:left;margin:2px 0;font-size:14px}
+.nav-item:hover,.nav-item.active{background:#114a9f;color:#fff}
+.nav-icon{width:20px;text-align:center;font-size:17px}
+.support-box{margin-top:auto;background:var(--navy2);border-radius:12px;padding:16px;font-size:12px;color:#dce7ff}
+.support-box strong{display:block;color:#fff;font-size:14px;margin-bottom:4px}
+.wa-btn{width:100%;border:1px solid rgba(255,255,255,.7);color:#fff;background:transparent;border-radius:8px;padding:9px;margin-top:10px;font-weight:700}
+
+.content{flex:1;padding:26px;min-width:0}
+.page-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:20px}
+.page-head h1{margin:0;font-size:28px}
+.page-head p{margin:5px 0 0;color:var(--muted)}
+.app-id{background:#eaf1ff;color:var(--blue);padding:8px 12px;border-radius:8px;font-size:12px;font-weight:800;white-space:nowrap}
+
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.student-strip{padding:18px;margin-bottom:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.info-box{background:#f8faff;border:1px solid #e5ebf5;border-radius:10px;padding:12px}
+.info-label{font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:800;letter-spacing:.4px}
+.info-value{font-size:14px;font-weight:900;margin-top:5px;word-break:break-word}
+
+.toolbar{padding:16px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toolbar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.search{height:42px;border:1px solid #d7deea;border-radius:9px;padding:0 12px;background:#fbfcfe;outline:none;min-width:240px}
+.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(20,86,196,.1)}
+.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:800;font-size:12px}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-outline{background:#fff;border:1px solid #bdd0ef;color:var(--blue)}
+.btn-green{background:var(--green);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+
+.result-head{padding:18px 20px 10px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.result-head h3{margin:0;font-size:17px}
+.result-count{font-size:12px;color:var(--muted)}
+.table-wrap{overflow:auto;padding:0 12px 14px}
+.table{width:100%;border-collapse:collapse;min-width:900px}
+.table th{background:#f5f8fd;color:#5e6b81;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.35px;padding:12px 10px;border-bottom:1px solid var(--border);white-space:nowrap}
+.table td{padding:11px 10px;border-bottom:1px solid #edf1f6;font-size:12px;vertical-align:middle}
+.table tr:hover{background:#fafcff}
+.priority{font-weight:900;font-size:15px;color:var(--blue);width:60px}
+.college{font-weight:900}
+.muted{color:var(--muted);font-size:11px;margin-top:3px}
+.badge{display:inline-block;padding:5px 8px;border-radius:999px;font-size:10px;font-weight:900;white-space:nowrap}
+.badge.green{background:var(--green-bg);color:var(--green)}
+.badge.blue{background:#eaf1ff;color:var(--blue)}
+.badge.orange{background:var(--orange-bg);color:#c77900}
+.badge.red{background:#fff0f0;color:#c73a3a}
+.actions{display:flex;gap:5px}
+.icon-btn{width:32px;height:32px;border:1px solid #d8e0ec;border-radius:7px;background:#fff;color:var(--blue);font-weight:900;font-size:16px}
+.icon-btn:hover{background:#eef5ff}
+.icon-btn.danger{color:#d93636;border-color:#f0bcbc}
+.icon-btn.danger:hover{background:#fff0f0}
+.empty{padding:45px 20px;text-align:center;color:var(--muted)}
+.empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:7px}
+.loading{padding:45px;text-align:center}
+.spinner{width:34px;height:34px;border:4px solid #dce7f8;border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.notice{padding:13px 15px;border-radius:9px;background:#eef5ff;color:#174b9c;font-size:12px;line-height:1.5;margin-bottom:18px}
+.error-box{padding:14px;border-radius:9px;background:#fff0f0;color:#b72e2e;border:1px solid #ffd2d2;font-size:12px;line-height:1.5;margin-bottom:18px;display:none}
+.toast{position:fixed;right:22px;bottom:22px;background:#17233c;color:#fff;padding:12px 16px;border-radius:9px;font-size:12px;box-shadow:0 10px 30px rgba(0,0,0,.2);display:none;z-index:100}
+
+@media(max-width:900px){
+.sidebar{width:220px}
+.student-strip{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+.topbar{padding:0 14px}
+.top-contact{display:none}
+.hamburger{display:block}
+.sidebar{position:fixed;left:-260px;top:66px;z-index:60;transition:.25s;width:255px}
+.sidebar.open{left:0}
+.content{padding:16px}
+.page-head h1{font-size:23px}
+.app-id{display:none}
+.student-strip{grid-template-columns:repeat(2,1fr)}
+.search{min-width:190px;width:100%}
+.toolbar{align-items:stretch}
+.toolbar-left{width:100%}
+.toolbar-left .btn{flex:1}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-logo">RN</div>
+    <div>
+      <div class="brand-title">RN Counselling</div>
+      <div class="brand-sub">NEET SS & INI-SS Admission Counselling</div>
+    </div>
+  </div>
+
+  <div class="top-contact">
+    Super Speciality Predictor<br>
+    <span style="opacity:.7">Personalised for your profile</span>
+  </div>
+
+  <div class="top-user">
+    <div>
+      <div class="user-name" id="topName">Student</div>
+      <div style="font-size:10px;opacity:.7" id="topMobile">—</div>
+    </div>
+    <div class="avatar" id="avatar">S</div>
+    <button class="hamburger" onclick="toggleSidebar()">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+  <div class="side-label">Main Menu</div>
+
+  <button class="nav-item" onclick="goDashboard()">
+    <span class="nav-icon">⌂</span>Student Dashboard
+  </button>
+
+  <button class="nav-item active">
+    <span class="nav-icon">🎓</span>College Choices
+  </button>
+
+  <div class="side-label" style="margin-top:8px">Account</div>
+
+  <button class="nav-item" onclick="logoutStudent()">
+    <span class="nav-icon">↪</span>Back to Dashboard
+  </button>
+
+  <div class="support-box">
+    <strong>Need Help?</strong>
+    Contact RN Counselling for counselling support.
+    <button class="wa-btn" onclick="openWhatsApp()">💬 WhatsApp Support</button>
+  </div>
+</aside>
+
+<main class="content">
+
+  <div class="page-head">
+    <div>
+      <h1>Super Speciality College Choices</h1>
+      <p>Recommended NEET SS and INI-SS institutes based on your rank and selected course.</p>
+    </div>
+    <div class="app-id">SS PREDICTOR</div>
+  </div>
+
+  <div id="errorBox" class="error-box"></div>
+
+  <div id="notice" class="notice">
+    Your profile is taken automatically from your Student Dashboard. No second login is required.
+  </div>
+
+  <section class="card student-strip">
+
+    <div class="info-box">
+      <div class="info-label">Student</div>
+      <div class="info-value" id="studentName">—</div>
+    </div>
+
+    <div class="info-box">
+      <div class="info-label">Mobile</div>
+      <div class="info-value" id="studentMobile">—</div>
+    </div>
+
+    <div class="info-box">
+      <div class="info-label">Course</div>
+      <div class="info-value" id="studentCourse">—</div>
+    </div>
+
+    <div class="info-box">
+      <div class="info-label">NEET SS / INI-SS Rank</div>
+      <div class="info-value" id="studentRank">—</div>
+    </div>
+
+  </section>
+
+  <section class="card toolbar">
+    <div class="toolbar-left">
+      <input id="search" class="search"
+        placeholder="Search institute or course..."
+        oninput="render()">
+
+      <button class="btn btn-blue" onclick="runPredictor()">
+        ↻ Refresh Prediction
+      </button>
+    </div>
+
+    <div class="toolbar-left">
+      <button class="btn btn-green" onclick="downloadExcel()">
+        ⬇ Download Excel
+      </button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="result-head">
+      <h3>Recommended Institute Choices</h3>
+      <div class="result-count" id="resultCount">0 institutes</div>
+    </div>
+
+    <div id="resultsArea">
+      <div class="loading">
+        <div class="spinner"></div>
+        <strong>Loading your SS college prediction...</strong>
+        <div class="muted">Checking your student profile and SS cutoff data.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// ======================================================
+// CONFIGURATION
+// ======================================================
+
+const CONFIG = {
+  GOOGLE_SCRIPT_URL:
+    "https://script.google.com/macros/s/AKfycbwmAN-EMF1568dJoLEyNWzIzGPxrzoJQQmkCmtd4u-SDNWS_Y8DfGeidfs3TLCTgMel/exec",
+
+  DASHBOARD_URL: "dashboard.html",
+
+  WHATSAPP_NUMBER: "919763077764"
+};
+
+let student = null;
+let results = [];
+let displayed = [];
+
+
+// ======================================================
+// BASIC HELPERS
+// ======================================================
+
+function safeJson(value) {
+  try {
+    return JSON.parse(value);
+  } catch (e) {
+    return null;
+  }
+}
+
+function normalizeMobile(value) {
+  return String(value || "").replace(/\D/g, "");
+}
+
+function getMobile() {
+  return normalizeMobile(student && student.mobile);
+}
+
+function escapeHtml(v) {
+  return String(v ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function toast(msg) {
+  const t = document.getElementById("toast");
+
+  t.textContent = msg;
+  t.style.display = "block";
+
+  clearTimeout(window.__toast);
+
+  window.__toast = setTimeout(() => {
+    t.style.display = "none";
+  }, 3000);
+}
+
+function showError(msg) {
+  const box = document.getElementById("errorBox");
+
+  box.textContent = msg;
+  box.style.display = "block";
+}
+
+function clearError() {
+  document.getElementById("errorBox").style.display = "none";
+}
+
+
+// ======================================================
+// GET STUDENT FROM COMMON DASHBOARD LOGIN
+// ======================================================
+
+function getStudent() {
+
+  const params = new URLSearchParams(window.location.search);
+
+  const mobileFromUrl = normalizeMobile(params.get("mobile"));
+
+  const keys = [
+    "rn_predictor_student",
+    "rnStudent",
+    "student",
+    "studentData",
+    "loggedInStudent",
+    "currentStudent",
+    "RN_STUDENT"
+  ];
+
+  let stored = null;
+
+  for (const key of keys) {
+
+    const raw = localStorage.getItem(key);
+
+    if (raw) {
+
+      const parsed = safeJson(raw);
+
+      if (parsed) {
+        stored = parsed;
+        break;
+      }
+
+    }
+
+  }
+
+  if (!stored && window.opener) {
+
+    try {
+
+      if (window.opener.student) {
+        stored = window.opener.student;
+      }
+
+    } catch (e) {}
+
+  }
+
+  if (!stored) {
+    stored = {};
+  }
+
+  const savedMobile = normalizeMobile(
+    localStorage.getItem("rn_predictor_mobile")
+  );
+
+  if (mobileFromUrl) {
+    stored.mobile = mobileFromUrl;
+  } else if (!stored.mobile && savedMobile) {
+    stored.mobile = savedMobile;
+  }
+
+  return stored;
+}
+
+
+// ======================================================
+// STUDENT PROFILE DISPLAY
+// ======================================================
+
+function setStudentUI() {
+
+  const name =
+    student.name ||
+    student.studentName ||
+    "Student";
+
+  const mobile = getMobile();
+
+  const course =
+    student.course ||
+    student.exam ||
+    student.counsellingType ||
+    "—";
+
+  const rank =
+    student.rank ||
+    student.neetRank ||
+    student.ssRank ||
+    student.inissRank ||
+    "—";
+
+  document.getElementById("studentName").textContent = name;
+
+  document.getElementById("studentMobile").textContent =
+    mobile || "—";
+
+  document.getElementById("studentCourse").textContent =
+    course;
+
+  document.getElementById("studentRank").textContent =
+    rank;
+
+  document.getElementById("topName").textContent = name;
+
+  document.getElementById("topMobile").textContent =
+    mobile || "—";
+
+  document.getElementById("avatar").textContent =
+    String(name).trim().charAt(0).toUpperCase() || "S";
+}
+
+
+// ======================================================
+// SAVE STUDENT SESSION
+// ======================================================
+
+function saveSessionStudent() {
+
+  try {
+
+    localStorage.setItem(
+      "rn_predictor_student",
+      JSON.stringify(student)
+    );
+
+    localStorage.setItem(
+      "rn_predictor_mobile",
+      getMobile()
+    );
+
+  } catch (e) {}
+
+}
+
+
+// ======================================================
+// RUN SS PREDICTOR
+// ======================================================
+
+async function runPredictor() {
+
+  clearError();
+
+  const mobile = getMobile();
+
+  if (!mobile) {
+
+    showError(
+      "Student mobile number was not found. Please return to the Student Dashboard and login again."
+    );
+
+    return;
+  }
+
+  document.getElementById("resultsArea").innerHTML = `
+    <div class="loading">
+      <div class="spinner"></div>
+      <strong>Running SS college prediction...</strong>
+      <div class="muted">Matching your rank and selected course.</div>
+    </div>
+  `;
+
+  try {
+
+    const url =
+      CONFIG.GOOGLE_SCRIPT_URL +
+      "?action=collegePredictor&mobile=" +
+      encodeURIComponent(mobile);
+
+    const response = await fetch(url, {
+      method: "GET",
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error(
+        "Predictor server returned HTTP " + response.status
+      );
+    }
+
+    const data = await response.json();
+
+    if (!data.success) {
+      throw new Error(
+        data.message || "SS prediction data could not be loaded."
+      );
+    }
+
+    if (data.student) {
+
+      student = {
+        ...student,
+        ...data.student
+      };
+
+      setStudentUI();
+      saveSessionStudent();
+
+    }
+
+    results = Array.isArray(data.colleges)
+      ? data.colleges
+      : [];
+
+    render();
+
+    toast(results.length + " SS institute choices found.");
+
+  } catch (err) {
+
+    console.error(err);
+
+    results = [];
+
+    render();
+
+    showError(
+      err.message ||
+      "SS predictor connection failed. Please try again."
+    );
+
+  }
+
+}
+
+
+// ======================================================
+// RESULT FIELD MAPPING
+// Supports common backend field-name variations.
+// ======================================================
+
+function getInstitute(r) {
+  return r.institute ||
+    r.college ||
+    r.allottedInstitute ||
+    r.institution ||
+    "";
+}
+
+function getCourse(r) {
+  return r.course ||
+    r.branch ||
+    r.speciality ||
+    "";
+}
+
+function getOpeningRank(r) {
+  return r.openingRank ??
+    r.opening ??
+    "";
+}
+
+function getClosingRank(r) {
+  return r.closingRank ??
+    r.closing ??
+    "";
+}
+
+function getFees(r) {
+  return r.fees ??
+    r.fee ??
+    "";
+}
+
+function getStipend(r) {
+  return r.stipend ??
+    r.staipay ??
+    "";
+}
+
+function getSeats(r) {
+  return r.seats ??
+    r.intake ??
+    "";
+}
+
+
+// ======================================================
+// RENDER RESULTS
+// ======================================================
+
+function render() {
+
+  const q = (
+    document.getElementById("search").value || ""
+  ).toLowerCase().trim();
+
+  displayed = results.filter(r => {
+
+    const text = [
+      getInstitute(r),
+      getCourse(r)
+    ].join(" ").toLowerCase();
+
+    return !q || text.includes(q);
+
+  });
+
+  const area = document.getElementById("resultsArea");
+
+  document.getElementById("resultCount").textContent =
+    displayed.length +
+    " institute" +
+    (displayed.length === 1 ? "" : "s");
+
+  if (!displayed.length) {
+
+    area.innerHTML = `
+      <div class="empty">
+        <strong>No matching institute found</strong>
+        <span>Try clearing the search or refresh the prediction.</span>
+      </div>
+    `;
+
+    return;
+  }
+
+  area.innerHTML = `
+    <div class="table-wrap">
+
+      <table class="table">
+
+        <thead>
+          <tr>
+            <th>Priority</th>
+            <th>Institute</th>
+            <th>Course</th>
+            <th>Opening Rank</th>
+            <th>Closing Rank</th>
+            <th>Fees</th>
+            <th>Stipend</th>
+            <th>Seats</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          ${displayed.map((r, i) => `
+
+            <tr>
+
+              <td class="priority">${i + 1}</td>
+
+              <td>
+                <div class="college">
+                  ${escapeHtml(getInstitute(r))}
+                </div>
+              </td>
+
+              <td>
+                ${escapeHtml(getCourse(r))}
+              </td>
+
+              <td>
+                ${escapeHtml(getOpeningRank(r))}
+              </td>
+
+              <td>
+                ${escapeHtml(getClosingRank(r))}
+              </td>
+
+              <td>
+                ${escapeHtml(getFees(r))}
+              </td>
+
+              <td>
+                ${escapeHtml(getStipend(r))}
+              </td>
+
+              <td>
+                ${escapeHtml(getSeats(r))}
+              </td>
+
+              <td>
+                <div class="actions">
+
+                  <button
+                    class="icon-btn"
+                    title="Move up"
+                    onclick="moveChoice(${i},-1)">↑</button>
+
+                  <button
+                    class="icon-btn"
+                    title="Move down"
+                    onclick="moveChoice(${i},1)">↓</button>
+
+                  <button
+                    class="icon-btn danger"
+                    title="Delete"
+                    onclick="deleteChoice(${i})">×</button>
+
+                </div>
+              </td>
+
+            </tr>
+
+          `).join("")}
+
+        </tbody>
+
+      </table>
+
+    </div>
+  `;
+
+}
+
+
+// ======================================================
+// MOVE CHOICE PRIORITY
+// ======================================================
+
+function moveChoice(index, direction) {
+
+  const actual = results.indexOf(displayed[index]);
+
+  if (actual < 0) return;
+
+  const nextIndex = actual + direction;
+
+  if (
+    nextIndex < 0 ||
+    nextIndex >= results.length
+  ) return;
+
+  [
+    results[actual],
+    results[nextIndex]
+  ] = [
+    results[nextIndex],
+    results[actual]
+  ];
+
+  render();
+
+}
+
+
+// ======================================================
+// DELETE CHOICE
+// ======================================================
+
+function deleteChoice(index) {
+
+  const actual = results.indexOf(displayed[index]);
+
+  if (actual < 0) return;
+
+  if (!confirm("Remove this institute from your choice list?")) {
+    return;
+  }
+
+  results.splice(actual, 1);
+
+  render();
+
+  toast("Institute removed.");
+
+}
+
+
+// ======================================================
+// DOWNLOAD EXCEL
+// ======================================================
+
+function downloadExcel() {
+
+  if (!results.length) {
+    toast("No institute choices available to download.");
+    return;
+  }
+
+  let html = `
+    <html>
+    <head>
+      <meta charset="UTF-8">
+    </head>
+    <body>
+
+      <h2>RN Counselling - SS College Choices</h2>
+
+      <p>
+        Student:
+        ${escapeHtml(student.name || student.studentName || "")}
+        |
+        Mobile:
+        ${escapeHtml(getMobile())}
+        |
+        Course:
+        ${escapeHtml(student.course || "")}
+        |
+        Rank:
+        ${escapeHtml(student.rank || student.neetRank || "")}
+      </p>
+
+      <table border="1">
+
+        <tr>
+          <th>Priority</th>
+          <th>Institute</th>
+          <th>Course</th>
+          <th>Opening Rank</th>
+          <th>Closing Rank</th>
+          <th>Fees</th>
+          <th>Stipend</th>
+          <th>Seats</th>
+        </tr>
+  `;
+
+  results.forEach((r, i) => {
+
+    html += `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${escapeHtml(getInstitute(r))}</td>
+        <td>${escapeHtml(getCourse(r))}</td>
+        <td>${escapeHtml(getOpeningRank(r))}</td>
+        <td>${escapeHtml(getClosingRank(r))}</td>
+        <td>${escapeHtml(getFees(r))}</td>
+        <td>${escapeHtml(getStipend(r))}</td>
+        <td>${escapeHtml(getSeats(r))}</td>
+      </tr>
+    `;
+
+  });
+
+  html += `
+      </table>
+    </body>
+    </html>
+  `;
+
+  const blob = new Blob(
+    [html],
+    {
+      type: "application/vnd.ms-excel;charset=utf-8"
+    }
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = "RN-SS-College-Choices.xls";
+
+  document.body.appendChild(a);
+
+  a.click();
+
+  a.remove();
+
+  URL.revokeObjectURL(url);
+
+  toast("Excel file prepared.");
+
+}
+
+
+// ======================================================
+// NAVIGATION
+// ======================================================
+
+function goDashboard() {
+
+  window.location.href = CONFIG.DASHBOARD_URL;
+
+}
+
+function logoutStudent() {
+
+  // Do not clear the common dashboard login.
+  // Return to the existing common Student Dashboard.
+
+  window.location.href = CONFIG.DASHBOARD_URL;
+
+}
+
+function openWhatsApp() {
+
+  const text =
+    "Hello RN Counselling, I need help with my SS college predictor. Mobile: " +
+    (getMobile() || "Not available");
+
+  window.open(
+    "https://wa.me/" +
+    CONFIG.WHATSAPP_NUMBER +
+    "?text=" +
+    encodeURIComponent(text),
+    "_blank"
+  );
+
+}
+
+function toggleSidebar() {
+
+  document
+    .getElementById("sidebar")
+    .classList.toggle("open");
+
+}
+
+
+// ======================================================
+// PAGE INITIALIZATION
+// ======================================================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  student = getStudent();
+
+  if (!getMobile()) {
+
+    showError(
+      "No logged-in student was found. Please open College Choices from the Student Dashboard after login."
+    );
+
+    document.getElementById("resultsArea").innerHTML = `
+      <div class="empty">
+        <strong>Student login required</strong>
+        <span>Return to the dashboard and open SS College Choices.</span>
+      </div>
+    `;
+
+    return;
+
+  }
+
+  setStudentUI();
+
+  saveSessionStudent();
+
+  runPredictor();
+
+});
+
+</script>
+
+</body>
+</html>
