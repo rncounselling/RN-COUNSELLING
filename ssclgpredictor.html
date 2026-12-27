@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SS College Predictor | RN Counselling</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  color: #222;
+}
+
+/* HEADER */
+
+header {
+  background: #0a58ca;
+  color: white;
+  padding: 15px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  background: white;
+  border-radius: 8px;
+}
+
+.brand h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.brand p {
+  margin: 4px 0 0;
+  font-size: 12px;
+}
+
+nav {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: bold;
+  border: 1px solid rgba(255,255,255,0.5);
+}
+
+nav a:hover {
+  background: white;
+  color: #0a58ca;
+}
+
+/* MAIN */
+
+.container {
+  max-width: 900px;
+  margin: 35px auto;
+  padding: 0 15px;
+}
+
+.form-card {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.form-title {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.form-title h1 {
+  color: #092f6b;
+  font-size: 27px;
+  margin: 0 0 10px;
+}
+
+.form-title p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* FORM */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #333;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccd4df;
+  border-radius: 6px;
+  font-size: 15px;
+  background: white;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: #0a58ca;
+  box-shadow: 0 0 0 2px rgba(10,88,202,0.1);
+}
+
+select optgroup {
+  font-weight: bold;
+  color: #092f6b;
+}
+
+select option {
+  color: #222;
+}
+
+/* BUTTON */
+
+.submit-btn {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  background: #ff7a00;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background: #e66d00;
+}
+
+.submit-btn:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+.message {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.note {
+  margin-top: 18px;
+  padding: 12px;
+  background: #f0f5ff;
+  border-left: 4px solid #0a58ca;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #444;
+}
+
+/* FOOTER */
+
+footer {
+  background: #092f6b;
+  color: white;
+  padding: 30px 5%;
+  text-align: center;
+  margin-top: 40px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+footer a {
+  color: white;
+  text-decoration: none;
+}
+
+footer strong {
+  color: #ff9a32;
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .brand {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .form-card {
+    padding: 20px 15px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .form-group.full {
+    grid-column: auto;
+  }
+
+  .form-title h1 {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+  <div class="brand">
+    <img src="rn-counselling-logo-transparent.png.png"
+         alt="RN Counselling Logo">
+
+    <div>
+      <h2>RN Counselling</h2>
+      <p>Medical Admission Guidance Since 2015</p>
+    </div>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="sspackages.html">SS Packages</a>
+    <a href="https://wa.me/9763077764" target="_blank">WhatsApp</a>
+  </nav>
+
+</header>
+
+
+<!-- MAIN FORM -->
+
+<div class="container">
+
+  <div class="form-card">
+
+    <div class="form-title">
+      <h1>SS College Predictor</h1>
+      <p>
+        Super Speciality Counselling Registration<br>
+        NEET-SS / INI-SS
+      </p>
+    </div>
+
+
+    <form id="ssApplicationForm">
+
+      <div class="form-grid">
+
+        <!-- COUNSELLING TYPE -->
+
+        <div class="form-group full">
+          <label for="counsellingType">
+            Counselling Type *
+          </label>
+
+          <select id="counsellingType" required>
+            <option value="">Select Counselling Type</option>
+            <option value="NEET-SS">NEET-SS</option>
+            <option value="INI-SS">INI-SS</option>
+          </select>
+        </div>
+
+
+        <!-- NAME -->
+
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+
+          <input
+            type="text"
+            id="name"
+            placeholder="Enter your full name"
+            maxlength="100"
+            required>
+        </div>
+
+
+        <!-- MOBILE -->
+
+        <div class="form-group">
+          <label for="mobile">Contact Number *</label>
+
+          <input
+            type="tel"
+            id="mobile"
+            placeholder="10-digit mobile number"
+            maxlength="10"
+            inputmode="numeric"
+            pattern="[6-9][0-9]{9}"
+            required>
+        </div>
+
+
+        <!-- EMAIL -->
+
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter your email address"
+            maxlength="150"
+            required>
+        </div>
+
+
+        <!-- STATE -->
+
+        <div class="form-group">
+          <label for="state">State *</label>
+
+          <select id="state" required>
+            <option value="">Select State</option>
+            <option>Andhra Pradesh</option>
+            <option>Arunachal Pradesh</option>
+            <option>Assam</option>
+            <option>Bihar</option>
+            <option>Chhattisgarh</option>
+            <option>Goa</option>
+            <option>Gujarat</option>
+            <option>Haryana</option>
+            <option>Himachal Pradesh</option>
+            <option>Jharkhand</option>
+            <option>Karnataka</option>
+            <option>Kerala</option>
+            <option>Madhya Pradesh</option>
+            <option>Maharashtra</option>
+            <option>Manipur</option>
+            <option>Meghalaya</option>
+            <option>Mizoram</option>
+            <option>Nagaland</option>
+            <option>Odisha</option>
+            <option>Punjab</option>
+            <option>Rajasthan</option>
+            <option>Sikkim</option>
+            <option>Tamil Nadu</option>
+            <option>Telangana</option>
+            <option>Tripura</option>
+            <option>Uttar Pradesh</option>
+            <option>Uttarakhand</option>
+            <option>West Bengal</option>
+            <option>Andaman and Nicobar Islands</option>
+            <option>Chandigarh</option>
+            <option>Dadra and Nagar Haveli and Daman and Diu</option>
+            <option>Delhi</option>
+            <option>Jammu and Kashmir</option>
+            <option>Ladakh</option>
+            <option>Lakshadweep</option>
+            <option>Puducherry</option>
+          </select>
+        </div>
+
+
+        <!-- RANK -->
+
+        <div class="form-group">
+          <label for="rank">NEET-SS / INI-SS Rank *</label>
+
+          <input
+            type="number"
+            id="rank"
+            placeholder="Enter your rank"
+            min="1"
+            step="1"
+            required>
+        </div>
+
+
+        <!-- PREFERRED COURSE -->
+
+        <div class="form-group full">
+
+          <label for="preferredCourse">
+            Preferred Course *
+          </label>
+
+          <select id="preferredCourse" required>
+
+            <option value="">Select Preferred Course</option>
+
+            <optgroup label="MEDICINE">
+              <option>Medicine - Neurology</option>
+              <option>Medicine - Nephrology</option>
+              <option>Medicine - Medical Gastroenterology</option>
+              <option>Medicine - Endocrinology</option>
+              <option>Medicine - Medical Oncology</option>
+              <option>Medicine - Clinical Haematology</option>
+              <option>Medicine - Rheumatology</option>
+              <option>Medicine - Infectious Diseases</option>
+              <option>Medicine - Clinical Immunology</option>
+              <option>Medicine - Medical Genetics</option>
+              <option>Medicine - Hepatology</option>
+              <option>Medicine - Critical Care Medicine</option>
+              <option>Medicine - Geriatric Medicine</option>
+              <option>Medicine - Sleep Medicine</option>
+              <option>Medicine - Neuroimaging and Interventional Neuroradiology</option>
+            </optgroup>
+
+            <optgroup label="PAEDIATRICS">
+              <option>Paediatrics - Neonatology</option>
+              <option>Paediatrics - Paediatric Cardiology</option>
+              <option>Paediatrics - Paediatric Neurology</option>
+              <option>Paediatrics - Paediatric Nephrology</option>
+              <option>Paediatrics - Paediatric Gastroenterology</option>
+              <option>Paediatrics - Paediatric Endocrinology</option>
+              <option>Paediatrics - Paediatric Haematology Oncology</option>
+              <option>Paediatrics - Paediatric Critical Care</option>
+              <option>Paediatrics - Paediatric Pulmonology</option>
+              <option>Paediatrics - Paediatric Rheumatology</option>
+              <option>Paediatrics - Paediatric Infectious Diseases</option>
+            </optgroup>
+
+            <optgroup label="GENERAL SURGERY">
+              <option>Surgery - CTVS</option>
+              <option>Surgery - Neurosurgery</option>
+              <option>Surgery - Urology</option>
+              <option>Surgery - Surgical Gastroenterology</option>
+              <option>Surgery - Surgical Oncology</option>
+              <option>Surgery - Plastic and Reconstructive Surgery</option>
+              <option>Surgery - Paediatric Surgery</option>
+              <option>Surgery - Vascular Surgery</option>
+              <option>Surgery - Surgical Oncology (Head and Neck)</option>
+              <option>Surgery - Hepato-Pancreato-Biliary Surgery</option>
+              <option>Surgery - Colorectal Surgery</option>
+              <option>Surgery - Endocrine Surgery</option>
+              <option>Surgery - GI Surgery</option>
+              <option>Surgery - Trauma Surgery</option>
+              <option>Surgery - Minimal Access Surgery</option>
+            </optgroup>
+
+            <optgroup label="ORTHOPAEDICS">
+              <option>Orthopaedics - Hand Surgery</option>
+              <option>Orthopaedics - Spine Surgery</option>
+              <option>Orthopaedics - Joint Replacement</option>
+              <option>Orthopaedics - Paediatric Orthopaedics</option>
+              <option>Orthopaedics - Orthopaedic Oncology</option>
+              <option>Orthopaedics - Trauma Surgery</option>
+            </optgroup>
+
+            <optgroup label="ANAESTHESIOLOGY">
+              <option>Anaesthesiology - Cardiac Anaesthesia</option>
+              <option>Anaesthesiology - Neuro Anaesthesia</option>
+              <option>Anaesthesiology - Critical Care Medicine</option>
+              <option>Anaesthesiology - Paediatric Anaesthesia</option>
+              <option>Anaesthesiology - Pain Medicine</option>
+              <option>Anaesthesiology - Transplant Anaesthesia</option>
+            </optgroup>
+
+            <optgroup label="ENT">
+              <option>ENT - Head and Neck Surgery</option>
+              <option>ENT - Head and Neck Oncology</option>
+              <option>ENT - Neurotology</option>
+              <option>ENT - Skull Base Surgery</option>
+            </optgroup>
+
+            <optgroup label="OPHTHALMOLOGY">
+              <option>Ophthalmology - Vitreo Retina</option>
+              <option>Ophthalmology - Cornea</option>
+              <option>Ophthalmology - Glaucoma</option>
+              <option>Ophthalmology - Paediatric Ophthalmology</option>
+              <option>Ophthalmology - Oculoplasty</option>
+              <option>Ophthalmology - Uvea</option>
+            </optgroup>
+
+            <optgroup label="OBSTETRICS AND GYNAECOLOGY">
+              <option>OBG - Reproductive Medicine</option>
+              <option>OBG - Maternal and Fetal Medicine</option>
+              <option>OBG - Gynaecological Oncology</option>
+              <option>OBG - Urogynaecology</option>
+            </optgroup>
+
+            <optgroup label="RADIODIAGNOSIS">
+              <option>Radiodiagnosis - Interventional Radiology</option>
+              <option>Radiodiagnosis - Neuroimaging</option>
+              <option>Radiodiagnosis - Musculoskeletal Imaging</option>
+            </optgroup>
+
+            <optgroup label="RADIATION ONCOLOGY">
+              <option>Radiation Oncology - Radiation Oncology</option>
+            </optgroup>
+
+            <optgroup label="RESPIRATORY MEDICINE">
+              <option>Respiratory Medicine - Pulmonary Medicine</option>
+              <option>Respiratory Medicine - Critical Care Medicine</option>
+              <option>Respiratory Medicine - Sleep Medicine</option>
+            </optgroup>
+
+            <optgroup label="PSYCHIATRY">
+              <option>Psychiatry - Geriatric Mental Health</option>
+              <option>Psychiatry - Addiction Psychiatry</option>
+              <option>Psychiatry - Child and Adolescent Psychiatry</option>
+            </optgroup>
+
+            <optgroup label="PATHOLOGY AND LABORATORY MEDICINE">
+              <option>Pathology - Oncopathology</option>
+              <option>Pathology - Haematopathology</option>
+              <option>Pathology - Molecular Genetics</option>
+              <option>Pathology - Transfusion Medicine</option>
+            </optgroup>
+
+            <optgroup label="OTHER SPECIALITIES">
+              <option>Other - Medical Genetics</option>
+              <option>Other - Immunology</option>
+              <option>Other - Nuclear Medicine</option>
+              <option>Other - Palliative Medicine</option>
+              <option>Other - Not Listed</option>
+            </optgroup>
+
+          </select>
+        </div>
+
+      </div>
+
+
+      <div class="note">
+        <strong>Important:</strong>
+        Please verify your details before submitting.
+        Your application details will be saved before you are
+        redirected to the payment page.
+      </div>
+
+
+      <!-- SUBMIT BUTTON -->
+
+      <button type="submit" class="submit-btn" id="submitBtn">
+        PAY &amp; SUBMIT APPLICATION
+      </button>
+
+      <div class="message" id="message"></div>
+
+    </form>
+
+  </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <strong>RN COUNSELLING</strong><br>
+
+  Medical Admission Guidance Since 2015<br>
+
+  UG | PG | Super Speciality Counselling<br>
+
+  Website:
+  <a href="https://rnent.in" target="_blank">www.rnent.in</a>
+  <br>
+
+  WhatsApp:
+  <a href="https://wa.me/9763077764" target="_blank">
+    9763077764
+  </a>
+  <br>
+
+  Instagram: @pgmed_admission<br>
+
+  Email: info@rnent.in
+
+  <br><br>
+
+  © 2026 RN Counselling. All Rights Reserved.
+
+</footer>
+
+
+<script>
+
+/************************************************************
+ * RN COUNSELLING - SS COLLEGE PREDICTOR APPLICATION
+ *
+ * UPDATE THESE TWO URLS LATER:
+ ************************************************************/
+
+const APPS_SCRIPT_URL = "YOUR_SS_APPS_SCRIPT_URL";
+
+const PAYMENT_LINK = "YOUR_RAZORPAY_PAYMENT_LINK";
+
+
+/************************************************************
+ * FORM SUBMISSION
+ ************************************************************/
+
+const form = document.getElementById("ssApplicationForm");
+const submitBtn = document.getElementById("submitBtn");
+const message = document.getElementById("message");
+
+
+form.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
+
+  // Check URL configuration
+
+  if (
+    APPS_SCRIPT_URL === "YOUR_SS_APPS_SCRIPT_URL" ||
+    PAYMENT_LINK === "YOUR_RAZORPAY_PAYMENT_LINK"
+  ) {
+    message.style.color = "red";
+    message.textContent =
+      "Application system is not configured yet. Please try again later.";
+    return;
+  }
+
+
+  // Collect form data
+
+  const applicationData = {
+
+    action: "saveApplication",
+
+    counsellingType:
+      document.getElementById("counsellingType").value.trim(),
+
+    name:
+      document.getElementById("name").value.trim(),
+
+    mobile:
+      document.getElementById("mobile").value.trim(),
+
+    email:
+      document.getElementById("email").value.trim(),
+
+    state:
+      document.getElementById("state").value,
+
+    rank:
+      document.getElementById("rank").value,
+
+    preferredCourse:
+      document.getElementById("preferredCourse").value
+
+  };
+
+
+  // Additional validation
+
+  if (!/^[6-9][0-9]{9}$/.test(applicationData.mobile)) {
+    message.style.color = "red";
+    message.textContent =
+      "Please enter a valid 10-digit mobile number.";
+    return;
+  }
+
+  if (
+    !Number.isInteger(Number(applicationData.rank)) ||
+    Number(applicationData.rank) <= 0
+  ) {
+    message.style.color = "red";
+    message.textContent = "Please enter a valid rank.";
+    return;
+  }
+
+
+  // Disable button during submission
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "SAVING APPLICATION...";
+
+  message.style.color = "#0a58ca";
+  message.textContent = "Please wait. Saving your application...";
+
+
+  try {
+
+    // Save application in Google Sheets
+
+    const response = await fetch(APPS_SCRIPT_URL, {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+
+      body: JSON.stringify(applicationData)
+
+    });
+
+
+    const result = await response.json();
+
+
+    // Check Apps Script response
+
+    if (
+      result.success !== true &&
+      result.result !== "success"
+    ) {
+      throw new Error(
+        result.message || "Unable to save application."
+      );
+    }
+
+
+    // Get Application ID if returned by Apps Script
+
+    const applicationId =
+      result.applicationId ||
+      result.applicationID ||
+      result.id ||
+      "";
+
+
+    // Prepare payment URL
+
+    let paymentUrl = PAYMENT_LINK;
+
+    if (applicationId) {
+
+      const separator =
+        paymentUrl.includes("?") ? "&" : "?";
+
+      paymentUrl +=
+        separator +
+        "reference_id=" +
+        encodeURIComponent(applicationId);
+
+    }
+
+
+    // Redirect only after successful sheet saving
+
+    message.style.color = "green";
+    message.textContent =
+      "Application saved successfully. Redirecting to payment...";
+
+    submitBtn.textContent = "REDIRECTING...";
+
+    window.location.href = paymentUrl;
+
+  }
+
+  catch(error) {
+
+    console.error("SS Application Error:", error);
+
+    message.style.color = "red";
+
+    message.textContent =
+      error.message ||
+      "Something went wrong. Please try again.";
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "PAY & SUBMIT APPLICATION";
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
